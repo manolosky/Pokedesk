@@ -103,7 +103,7 @@ if ( ! function_exists( 'understrap_comment_form_comments_closed' ) ) {
 		}
 		if ( get_comments_number() && post_type_supports( $post_type, 'comments' ) ) {
 			?>
-			<p class="no-comments"><?php esc_html_e( 'Comments are closed.', 'understrap' ); ?></p>
+			<p class="no-comments"><?php esc_html_e( 'Comments are closed.', 'pokedex' ); ?></p>
 			<?php
 		}
 	}

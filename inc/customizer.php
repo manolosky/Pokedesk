@@ -64,9 +64,9 @@ if ( ! function_exists( 'understrap_theme_customize_register' ) ) {
 		$wp_customize->add_section(
 			'understrap_theme_layout_options',
 			array(
-				'title'       => __( 'Theme Layout Settings', 'understrap' ),
+				'title'       => __( 'Theme Layout Settings', 'pokedex' ),
 				'capability'  => 'edit_theme_options',
-				'description' => __( 'Container width and sidebar defaults', 'understrap' ),
+				'description' => __( 'Container width and sidebar defaults', 'pokedex' ),
 				'priority'    => apply_filters( 'understrap_theme_layout_options_priority', 160 ),
 			)
 		);
@@ -86,13 +86,13 @@ if ( ! function_exists( 'understrap_theme_customize_register' ) ) {
 				$wp_customize,
 				'understrap_bootstrap_version',
 				array(
-					'label'       => __( 'Bootstrap Version', 'understrap' ),
-					'description' => __( 'Choose between Bootstrap 4 and Bootstrap 5', 'understrap' ),
+					'label'       => __( 'Bootstrap Version', 'pokedex' ),
+					'description' => __( 'Choose between Bootstrap 4 and Bootstrap 5', 'pokedex' ),
 					'section'     => 'understrap_theme_layout_options',
 					'type'        => 'select',
 					'choices'     => array(
-						'bootstrap4' => __( 'Bootstrap 4', 'understrap' ),
-						'bootstrap5' => __( 'Bootstrap 5', 'understrap' ),
+						'bootstrap4' => __( 'Bootstrap 4', 'pokedex' ),
+						'bootstrap5' => __( 'Bootstrap 5', 'pokedex' ),
 					),
 					'priority'    => apply_filters( 'understrap_bootstrap_version_priority', 10 ),
 				)
@@ -114,13 +114,13 @@ if ( ! function_exists( 'understrap_theme_customize_register' ) ) {
 				$wp_customize,
 				'understrap_container_type',
 				array(
-					'label'       => __( 'Container Width', 'understrap' ),
-					'description' => __( 'Choose between Bootstrap\'s container and container-fluid', 'understrap' ),
+					'label'       => __( 'Container Width', 'pokedex' ),
+					'description' => __( 'Choose between Bootstrap\'s container and container-fluid', 'pokedex' ),
 					'section'     => 'understrap_theme_layout_options',
 					'type'        => 'select',
 					'choices'     => array(
-						'container'       => __( 'Fixed width container', 'understrap' ),
-						'container-fluid' => __( 'Full width container', 'understrap' ),
+						'container'       => __( 'Fixed width container', 'pokedex' ),
+						'container-fluid' => __( 'Full width container', 'pokedex' ),
 					),
 					'priority'    => apply_filters( 'understrap_container_type_priority', 10 ),
 				)
@@ -142,16 +142,16 @@ if ( ! function_exists( 'understrap_theme_customize_register' ) ) {
 				$wp_customize,
 				'understrap_navbar_type',
 				array(
-					'label'       => __( 'Responsive Navigation Type', 'understrap' ),
+					'label'       => __( 'Responsive Navigation Type', 'pokedex' ),
 					'description' => __(
 						'Choose between an expanding and collapsing navbar or an offcanvas drawer.',
-						'understrap'
+						'pokedex'
 					),
 					'section'     => 'understrap_theme_layout_options',
 					'type'        => 'select',
 					'choices'     => array(
-						'collapse'  => __( 'Collapse', 'understrap' ),
-						'offcanvas' => __( 'Offcanvas', 'understrap' ),
+						'collapse'  => __( 'Collapse', 'pokedex' ),
+						'offcanvas' => __( 'Offcanvas', 'pokedex' ),
 					),
 					'priority'    => apply_filters( 'understrap_navbar_type_priority', 20 ),
 				)
@@ -173,18 +173,18 @@ if ( ! function_exists( 'understrap_theme_customize_register' ) ) {
 				$wp_customize,
 				'understrap_sidebar_position',
 				array(
-					'label'       => __( 'Sidebar Positioning', 'understrap' ),
+					'label'       => __( 'Sidebar Positioning', 'pokedex' ),
 					'description' => __(
 						'Set sidebar\'s default position. Can either be: right, left, both or none. Note: this can be overridden on individual pages.',
-						'understrap'
+						'pokedex'
 					),
 					'section'     => 'understrap_theme_layout_options',
 					'type'        => 'select',
 					'choices'     => array(
-						'right' => __( 'Right sidebar', 'understrap' ),
-						'left'  => __( 'Left sidebar', 'understrap' ),
-						'both'  => __( 'Left & Right sidebars', 'understrap' ),
-						'none'  => __( 'No sidebar', 'understrap' ),
+						'right' => __( 'Right sidebar', 'pokedex' ),
+						'left'  => __( 'Left sidebar', 'pokedex' ),
+						'both'  => __( 'Left & Right sidebars', 'pokedex' ),
+						'none'  => __( 'No sidebar', 'pokedex' ),
 					),
 					'priority'    => apply_filters( 'understrap_sidebar_position_priority', 20 ),
 				)
@@ -206,8 +206,8 @@ if ( ! function_exists( 'understrap_theme_customize_register' ) ) {
 				$wp_customize,
 				'understrap_site_info_override',
 				array(
-					'label'       => __( 'Footer Site Info', 'understrap' ),
-					'description' => __( 'Override Understrap\'s site info located at the footer of the page.', 'understrap' ),
+					'label'       => __( 'Footer Site Info', 'pokedex' ),
+					'description' => __( 'Override Understrap\'s site info located at the footer of the page.', 'pokedex' ),
 					'section'     => 'understrap_theme_layout_options',
 					'type'        => 'textarea',
 					'priority'    => 20,
@@ -249,7 +249,6 @@ if ( ! function_exists( 'understrap_customize_sanitize_select' ) ) {
 
 		// If the input is a valid key, return it; otherwise, return the default.
 		return ( array_key_exists( $input, $choices ) ? $input : $setting->default );
-
 	}
 }
 

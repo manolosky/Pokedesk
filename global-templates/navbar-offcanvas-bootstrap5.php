@@ -15,7 +15,7 @@ $container = get_theme_mod( 'understrap_container_type' );
 <nav id="main-nav" class="navbar navbar-expand-md navbar-dark bg-primary" aria-labelledby="main-nav-label">
 
 	<h2 id="main-nav-label" class="screen-reader-text">
-		<?php esc_html_e( 'Main Navigation', 'understrap' ); ?>
+		<?php esc_html_e( 'Main Navigation', 'pokedex' ); ?>
 	</h2>
 
 
@@ -31,7 +31,7 @@ $container = get_theme_mod( 'understrap_container_type' );
 			data-bs-target="#navbarNavOffcanvas"
 			aria-controls="navbarNavOffcanvas"
 			aria-expanded="false"
-			aria-label="<?php esc_attr_e( 'Open menu', 'understrap' ); ?>"
+			aria-label="<?php esc_attr_e( 'Open menu', 'pokedex' ); ?>"
 		>
 			<span class="navbar-toggler-icon"></span>
 		</button>
@@ -43,7 +43,7 @@ $container = get_theme_mod( 'understrap_container_type' );
 					class="btn-close btn-close-white text-reset"
 					type="button"
 					data-bs-dismiss="offcanvas"
-					aria-label="<?php esc_attr_e( 'Close menu', 'understrap' ); ?>"
+					aria-label="<?php esc_attr_e( 'Close menu', 'pokedex' ); ?>"
 				></button>
 			</div><!-- .offcancas-header -->
 

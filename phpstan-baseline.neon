@@ -1,116 +1,55 @@
 parameters:
 	ignoreErrors:
 		-
-			message: "#^Function understrap_generate_color_palette\\(\\) return type has no value type specified in iterable type array\\.$#"
+			message: '#^Access to an undefined property WP_Post\:\:\$current\.$#'
+			identifier: property.notFound
 			count: 1
-			path: inc/block-editor.php
+			path: inc/class-wp-bootstrap-navwalker.php
 
 		-
-			message: "#^Function understrap_bootstrap_comment_form_fields\\(\\) has parameter \\$fields with no value type specified in iterable type array\\.$#"
+			message: '#^Access to an undefined property WP_Post\:\:\$target\.$#'
+			identifier: property.notFound
 			count: 1
-			path: inc/custom-comments.php
+			path: inc/class-wp-bootstrap-navwalker.php
 
 		-
-			message: "#^Function understrap_bootstrap_comment_form_fields\\(\\) return type has no value type specified in iterable type array\\.$#"
+			message: '#^Access to an undefined property WP_Post\:\:\$title\.$#'
+			identifier: property.notFound
 			count: 1
-			path: inc/custom-comments.php
+			path: inc/class-wp-bootstrap-navwalker.php
 
 		-
-			message: "#^Function understrap_tiny_mce_before_init\\(\\) has parameter \\$settings with no value type specified in iterable type array\\.$#"
+			message: '#^Access to an undefined property WP_Post\:\:\$xfn\.$#'
+			identifier: property.notFound
 			count: 1
-			path: inc/editor.php
+			path: inc/class-wp-bootstrap-navwalker.php
 
 		-
-			message: "#^Function understrap_tiny_mce_before_init\\(\\) return type has no value type specified in iterable type array\\.$#"
+			message: '#^Default value of the parameter \#3 \$args \(array\) of method Understrap_WP_Bootstrap_Navwalker\:\:start_lvl\(\) is incompatible with type stdClass\.$#'
+			identifier: parameter.defaultValue
 			count: 1
-			path: inc/editor.php
+			path: inc/class-wp-bootstrap-navwalker.php
 
 		-
-			message: "#^Function understrap_tiny_mce_blockquote_button\\(\\) has parameter \\$buttons with no value type specified in iterable type array\\.$#"
+			message: '#^Default value of the parameter \#4 \$args \(array\) of method Understrap_WP_Bootstrap_Navwalker\:\:start_el\(\) is incompatible with type stdClass\.$#'
+			identifier: parameter.defaultValue
 			count: 1
-			path: inc/editor.php
+			path: inc/class-wp-bootstrap-navwalker.php
 
 		-
-			message: "#^Function understrap_tiny_mce_blockquote_button\\(\\) return type has no value type specified in iterable type array\\.$#"
+			message: '#^Method Understrap_WP_Bootstrap_Navwalker\:\:linkmod_element_close\(\) invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
 			count: 1
-			path: inc/editor.php
+			path: inc/class-wp-bootstrap-navwalker.php
 
 		-
-			message: "#^Function understrap_tiny_mce_style_formats\\(\\) has parameter \\$buttons with no value type specified in iterable type array\\.$#"
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
 			count: 1
-			path: inc/editor.php
+			path: inc/class-wp-bootstrap-navwalker.php
 
 		-
-			message: "#^Function understrap_tiny_mce_style_formats\\(\\) return type has no value type specified in iterable type array\\.$#"
+			message: '#^PHPDoc tag @extends has invalid value \(Walker_Nav_Menu\)\: Unexpected token "\\n\\t ", expected ''\<'' at offset 70 on line 4$#'
+			identifier: phpDoc.parseError
 			count: 1
-			path: inc/editor.php
-
-		-
-			message: "#^Function understrap_body_classes\\(\\) has parameter \\$classes with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: inc/extras.php
-
-		-
-			message: "#^Function understrap_body_classes\\(\\) return type has no value type specified in iterable type array\\.$#"
-			count: 1
-			path: inc/extras.php
-
-		-
-			message: "#^Parameter \\#2 \\$callback of function add_filter expects callable\\(\\)\\: mixed, 'understrap_adjust…' given\\.$#"
-			count: 1
-			path: inc/extras.php
-
-		-
-			message: "#^Function understrap_pagination\\(\\) has parameter \\$args with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: inc/pagination.php
-
-		-
-			message: "#^Function understrap_get_theme_default_settings\\(\\) return type has no value type specified in iterable type array\\.$#"
-			count: 1
-			path: inc/theme-settings.php
-
-		-
-			message: "#^Function understrap_add_block_widget_archives_classes\\(\\) has parameter \\$block with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: inc/widgets.php
-
-		-
-			message: "#^Function understrap_add_block_widget_categories_class\\(\\) has parameter \\$parsed_args with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: inc/widgets.php
-
-		-
-			message: "#^Function understrap_add_block_widget_search_classes\\(\\) has parameter \\$block with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: inc/widgets.php
-
-		-
-			message: "#^Function understrap_add_widget_categories_class\\(\\) has parameter \\$cat_args with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: inc/widgets.php
-
-		-
-			message: "#^Function understrap_add_widget_categories_class\\(\\) return type has no value type specified in iterable type array\\.$#"
-			count: 1
-			path: inc/widgets.php
-
-		-
-			message: "#^Function understrap_hero_active_carousel_item\\(\\) has parameter \\$params with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: inc/widgets.php
-
-		-
-			message: "#^Function understrap_hero_active_carousel_item\\(\\) return type has no value type specified in iterable type array\\.$#"
-			count: 1
-			path: inc/widgets.php
-
-		-
-			message: "#^Function understrap_widget_classes\\(\\) has parameter \\$params with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: inc/widgets.php
-
-		-
-			message: "#^Function understrap_widget_classes\\(\\) return type has no value type specified in iterable type array\\.$#"
-			count: 1
-			path: inc/widgets.php
+			path: inc/class-wp-bootstrap-navwalker.php

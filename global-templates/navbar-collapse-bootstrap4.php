@@ -15,7 +15,7 @@ $container = get_theme_mod( 'understrap_container_type' );
 <nav id="main-nav" class="navbar navbar-expand-md navbar-dark bg-primary" aria-labelledby="main-nav-label">
 
 	<h2 id="main-nav-label" class="screen-reader-text">
-		<?php esc_html_e( 'Main Navigation', 'understrap' ); ?>
+		<?php esc_html_e( 'Main Navigation', 'pokedex' ); ?>
 	</h2>
 
 
@@ -32,7 +32,7 @@ $container = get_theme_mod( 'understrap_container_type' );
 			data-target="#navbarNavDropdown"
 			aria-controls="navbarNavDropdown"
 			aria-expanded="false"
-			aria-label="<?php esc_attr_e( 'Toggle navigation', 'understrap' ); ?>"
+			aria-label="<?php esc_attr_e( 'Toggle navigation', 'pokedex' ); ?>"
 		>
 			<span class="navbar-toggler-icon"></span>
 		</button>

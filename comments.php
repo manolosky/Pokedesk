@@ -33,8 +33,8 @@ if ( post_password_required() ) {
 			if ( 1 === (int) $comments_number ) {
 				printf(
 					/* translators: %s: post title */
-					esc_html_x( 'One thought on &ldquo;%s&rdquo;', 'comments title', 'understrap' ),
-					'<span>' . get_the_title() . '</span>'
+					esc_html_x( 'One thought on &ldquo;%s&rdquo;', 'comments title', 'pokedex' ),
+					'<span>' . esc_html( get_the_title() ) . '</span>'
 				);
 			} else {
 				printf(
@@ -45,11 +45,11 @@ if ( post_password_required() ) {
 							'%1$s thoughts on &ldquo;%2$s&rdquo;',
 							$comments_number,
 							'comments title',
-							'understrap'
+							'pokedex'
 						)
 					),
 					number_format_i18n( $comments_number ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-					'<span>' . get_the_title() . '</span>'
+					'<span>' . esc_html( get_the_title() ) . '</span>'
 				);
 			}
 			?>

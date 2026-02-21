@@ -27,21 +27,21 @@ if ( ! function_exists( 'understrap_add_site_info' ) ) {
 
 		$site_info = sprintf(
 			'<a href="%1$s">%2$s</a><span class="sep"> | </span>%3$s(%4$s)',
-			esc_url( __( 'https://wordpress.org/', 'understrap' ) ),
+			esc_url( __( 'https://wordpress.org/', 'pokedex' ) ),
 			sprintf(
 				/* translators: WordPress */
-				esc_html__( 'Proudly powered by %s', 'understrap' ),
+				esc_html__( 'Proudly powered by %s', 'pokedex' ),
 				'WordPress'
 			),
 			sprintf(
 				/* translators: 1: Theme name, 2: Theme author */
-				esc_html__( 'Theme: %1$s by %2$s.', 'understrap' ),
+				esc_html__( 'Theme: %1$s by %2$s.', 'pokedex' ),
 				$the_theme->get( 'Name' ),
-				'<a href="' . esc_url( __( 'https://understrap.com', 'understrap' ) ) . '">understrap.com</a>'
+				'<a href="' . esc_url( __( 'https://understrap.com', 'pokedex' ) ) . '">understrap.com</a>'
 			),
 			sprintf(
 				/* translators: Theme version */
-				esc_html__( 'Version: %s', 'understrap' ),
+				esc_html__( 'Version: %s', 'pokedex' ),
 				$the_theme->get( 'Version' )
 			)
 		);
@@ -52,6 +52,5 @@ if ( ! function_exists( 'understrap_add_site_info' ) ) {
 		}
 
 		echo apply_filters( 'understrap_site_info_content', $site_info ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-
 	}
 }

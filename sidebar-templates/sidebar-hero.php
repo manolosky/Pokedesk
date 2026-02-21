@@ -27,7 +27,7 @@ if ( ! is_active_sidebar( 'hero' ) ) {
 
 		<span class="carousel-control-prev-icon" aria-hidden="true"></span>
 
-		<span class="screen-reader-text"><?php echo esc_html_x( 'Previous', 'carousel control', 'understrap' ); ?></span>
+		<span class="screen-reader-text"><?php echo esc_html_x( 'Previous', 'carousel control', 'pokedex' ); ?></span>
 
 	</a>
 
@@ -35,7 +35,7 @@ if ( ! is_active_sidebar( 'hero' ) ) {
 
 		<span class="carousel-control-next-icon" aria-hidden="true"></span>
 
-		<span class="screen-reader-text"><?php echo esc_html_x( 'Next', 'carousel control', 'understrap' ); ?></span>
+		<span class="screen-reader-text"><?php echo esc_html_x( 'Next', 'carousel control', 'pokedex' ); ?></span>
 
 	</a>
 

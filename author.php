@@ -41,7 +41,7 @@ $container = get_theme_mod( 'understrap_container_type' );
 					if ( ! empty( $curauth->ID ) ) {
 						$alt = sprintf(
 							/* translators: %s: author name */
-							_x( 'Profile picture of %s', 'Avatar alt', 'understrap' ),
+							_x( 'Profile picture of %s', 'Avatar alt', 'pokedex' ),
 							$curauth->display_name
 						);
 						echo get_avatar( $curauth->ID, 96, '', $alt );
@@ -51,7 +51,7 @@ $container = get_theme_mod( 'understrap_container_type' );
 						?>
 						<dl>
 							<?php if ( ! empty( $curauth->user_url ) ) : ?>
-								<dt><?php esc_html_e( 'Website', 'understrap' ); ?></dt>
+								<dt><?php esc_html_e( 'Website', 'pokedex' ); ?></dt>
 								<dd>
 									<a href="<?php echo esc_url( $curauth->user_url ); ?>"><?php echo esc_html( $curauth->user_url ); ?></a>
 								</dd>
@@ -62,8 +62,8 @@ $container = get_theme_mod( 'understrap_container_type' );
 									<?php
 									printf(
 										/* translators: %s: author name */
-										esc_html__( 'About %s', 'understrap' ),
-										$curauth->display_name
+										esc_html__( 'About %s', 'pokedex' ),
+										esc_html( $curauth->display_name )
 									);
 									?>
 								</dt>
@@ -76,8 +76,8 @@ $container = get_theme_mod( 'understrap_container_type' );
 					if ( have_posts() ) {
 						printf(
 							/* translators: %s: author name */
-							'<h2>' . esc_html__( 'Posts by %s', 'understrap' ) . '</h2>',
-							$curauth->display_name
+							'<h2>' . esc_html__( 'Posts by %s', 'pokedex' ) . '</h2>',
+							esc_html( $curauth->display_name )
 						);
 					}
 					?>

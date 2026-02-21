@@ -177,7 +177,7 @@ function understrap_hero_active_carousel_item( $params ) {
 			$params[0]['before_widget']
 		);
 	}
-	$item_number++;
+	++$item_number;
 
 	return $params;
 }
@@ -262,7 +262,6 @@ if ( ! function_exists( 'understrap_widget_classes' ) ) {
 		}
 
 		return $params;
-
 	}
 } // End of if function_exists( 'understrap_widget_classes' ).
 
@@ -276,9 +275,9 @@ if ( ! function_exists( 'understrap_widgets_init' ) ) {
 		register_sidebar(
 			array(
 				/* translators: Widget area title */
-				'name'          => __( 'Right Sidebar', 'understrap' ),
+				'name'          => __( 'Right Sidebar', 'pokedex' ),
 				'id'            => 'right-sidebar',
-				'description'   => __( 'Right sidebar widget area', 'understrap' ),
+				'description'   => __( 'Right sidebar widget area', 'pokedex' ),
 				'before_widget' => '<aside id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</aside>',
 				'before_title'  => '<h3 class="widget-title">',
@@ -289,9 +288,9 @@ if ( ! function_exists( 'understrap_widgets_init' ) ) {
 		register_sidebar(
 			array(
 				/* translators: Widget area title */
-				'name'          => __( 'Left Sidebar', 'understrap' ),
+				'name'          => __( 'Left Sidebar', 'pokedex' ),
 				'id'            => 'left-sidebar',
-				'description'   => __( 'Left sidebar widget area', 'understrap' ),
+				'description'   => __( 'Left sidebar widget area', 'pokedex' ),
 				'before_widget' => '<aside id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</aside>',
 				'before_title'  => '<h3 class="widget-title">',
@@ -302,9 +301,9 @@ if ( ! function_exists( 'understrap_widgets_init' ) ) {
 		register_sidebar(
 			array(
 				/* translators: Widget area title */
-				'name'          => __( 'Hero Slider', 'understrap' ),
+				'name'          => __( 'Hero Slider', 'pokedex' ),
 				'id'            => 'hero',
-				'description'   => __( 'Hero slider area. Place two or more widgets here and they will slide!', 'understrap' ),
+				'description'   => __( 'Hero slider area. Place two or more widgets here and they will slide!', 'pokedex' ),
 				'before_widget' => '<div class="carousel-item">',
 				'after_widget'  => '</div>',
 				'before_title'  => '',
@@ -315,9 +314,9 @@ if ( ! function_exists( 'understrap_widgets_init' ) ) {
 		register_sidebar(
 			array(
 				/* translators: Widget area title */
-				'name'          => __( 'Hero Canvas', 'understrap' ),
+				'name'          => __( 'Hero Canvas', 'pokedex' ),
 				'id'            => 'herocanvas',
-				'description'   => __( 'Full size canvas hero area for Bootstrap and other custom HTML markup', 'understrap' ),
+				'description'   => __( 'Full size canvas hero area for Bootstrap and other custom HTML markup', 'pokedex' ),
 				'before_widget' => '',
 				'after_widget'  => '',
 				'before_title'  => '',
@@ -328,9 +327,9 @@ if ( ! function_exists( 'understrap_widgets_init' ) ) {
 		register_sidebar(
 			array(
 				/* translators: Widget area title */
-				'name'          => __( 'Top Full', 'understrap' ),
+				'name'          => __( 'Top Full', 'pokedex' ),
 				'id'            => 'statichero',
-				'description'   => __( 'Full top widget with dynamic grid', 'understrap' ),
+				'description'   => __( 'Full top widget with dynamic grid', 'pokedex' ),
 				'before_widget' => '<div id="%1$s" class="static-hero-widget %2$s dynamic-classes">',
 				'after_widget'  => '</div><!-- .static-hero-widget -->',
 				'before_title'  => '<h3 class="widget-title">',
@@ -341,15 +340,14 @@ if ( ! function_exists( 'understrap_widgets_init' ) ) {
 		register_sidebar(
 			array(
 				/* translators: Widget area title */
-				'name'          => __( 'Footer Full', 'understrap' ),
+				'name'          => __( 'Footer Full', 'pokedex' ),
 				'id'            => 'footerfull',
-				'description'   => __( 'Full sized footer widget with dynamic grid', 'understrap' ),
+				'description'   => __( 'Full sized footer widget with dynamic grid', 'pokedex' ),
 				'before_widget' => '<div id="%1$s" class="footer-widget %2$s dynamic-classes">',
 				'after_widget'  => '</div><!-- .footer-widget -->',
 				'before_title'  => '<h3 class="widget-title">',
 				'after_title'   => '</h3>',
 			)
 		);
-
 	}
 } // End of function_exists( 'understrap_widgets_init' ).
