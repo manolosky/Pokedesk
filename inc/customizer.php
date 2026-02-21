@@ -74,7 +74,7 @@ if ( ! function_exists( 'understrap_theme_customize_register' ) ) {
 		$wp_customize->add_setting(
 			'understrap_bootstrap_version',
 			array(
-				'default'           => 'bootstrap4',
+				'default'           => 'bootstrap5',
 				'type'              => 'theme_mod',
 				'sanitize_callback' => 'sanitize_text_field',
 				'capability'        => 'edit_theme_options',
@@ -87,11 +87,10 @@ if ( ! function_exists( 'understrap_theme_customize_register' ) ) {
 				'understrap_bootstrap_version',
 				array(
 					'label'       => __( 'Bootstrap Version', 'pokedex' ),
-					'description' => __( 'Choose between Bootstrap 4 and Bootstrap 5', 'pokedex' ),
+					'description' => __( 'Bootstrap 5 is used by default.', 'pokedex' ),
 					'section'     => 'understrap_theme_layout_options',
 					'type'        => 'select',
 					'choices'     => array(
-						'bootstrap4' => __( 'Bootstrap 4', 'pokedex' ),
 						'bootstrap5' => __( 'Bootstrap 5', 'pokedex' ),
 					),
 					'priority'    => apply_filters( 'understrap_bootstrap_version_priority', 10 ),
@@ -306,7 +305,7 @@ add_action( 'customize_controls_enqueue_scripts', 'understrap_customize_controls
 
 if ( ! function_exists( 'understrap_default_navbar_type' ) ) {
 	/**
-	 * Overrides the responsive navbar type for Bootstrap 4.
+	 * Ensures a valid default navbar type for Bootstrap 5.
 	 *
 	 * @since 1.1.0
 	 *
@@ -314,8 +313,7 @@ if ( ! function_exists( 'understrap_default_navbar_type' ) ) {
 	 * @return string Maybe filtered navbar type.
 	 */
 	function understrap_default_navbar_type( $current_mod ) {
-
-		if ( 'bootstrap5' !== get_theme_mod( 'understrap_bootstrap_version' ) ) {
+		if ( empty( $current_mod ) ) {
 			$current_mod = 'collapse';
 		}
 

@@ -4,8 +4,9 @@
 	"description": "Pokedex WordPress theme frontend tooling",
 	"private": true,
 	"scripts": {
-		"build:css": "sass --no-source-map src/sass/theme.scss:css/theme.css",
-		"watch:css": "sass --watch src/sass/theme.scss:css/theme.css",
+		"build": "mix --mix-config=webpack.mix.js",
+		"build:prod": "mix --production --mix-config=webpack.mix.js",
+		"watch": "mix watch --mix-config=webpack.mix.js",
 		"lint:ts": "eslint \"src/ts/**/*.ts\" --no-error-on-unmatched-pattern",
 		"typecheck": "tsc --noEmit",
 		"lint:css": "stylelint \"src/sass/theme/**/*.scss\" \"src/sass/theme.scss\" \"src/sass/custom-editor-style.scss\"",
@@ -28,8 +29,11 @@
 		"@wordpress/stylelint-config": "^23.32.0",
 		"bootstrap": "^5.3.8",
 		"eslint": "^9.21.0",
+		"laravel-mix": "^6.0.49",
 		"sass": "^1.85.1",
+		"sass-loader": "^12.1.0",
 		"stylelint": "^16.16.0",
+		"ts-loader": "^9.5.2",
 		"typescript": "^5.8.2"
 	}
 }

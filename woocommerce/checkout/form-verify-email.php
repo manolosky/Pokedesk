@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$label_class = get_theme_mod( 'understrap_bootstrap_version', 'bootstrap4' )
+$label_class = get_theme_mod( 'understrap_bootstrap_version', 'bootstrap5' )
 	? ''
 	: ' class="form-label"';
 ?>
