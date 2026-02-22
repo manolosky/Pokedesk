@@ -40,6 +40,66 @@ function pokedex_register_rest_routes() {
 			'permission_callback' => '__return_true',
 		)
 	);
+
+	register_rest_route(
+		'pokedex/v1',
+		'/pokemon/create-from-pokeapi-random',
+		array(
+			'methods'             => WP_REST_Server::CREATABLE,
+			'callback'            => 'pokedex_rest_create_pokemon_from_pokeapi_random',
+			'permission_callback' => 'pokedex_rest_can_import_random_pokemon_from_api',
+			'args'                => array(
+				'pokemon_name' => array(
+					'required'          => true,
+					'sanitize_callback' => 'sanitize_text_field',
+				),
+				'pokemon_url'  => array(
+					'required'          => true,
+					'sanitize_callback' => 'esc_url_raw',
+				),
+			),
+		)
+	);
+}
+
+/**
+ * Checks whether current user can import Pokemon content.
+ *
+ * @return bool
+ */
+function pokedex_current_user_can_import_pokemon(): bool {
+	if ( true === current_user_can( 'manage_options' ) ) {
+		return true;
+	}
+
+	$post_type_object = get_post_type_object( POKEDEX_POST_TYPE );
+	if ( false === ( $post_type_object instanceof WP_Post_Type ) ) {
+		return current_user_can( 'edit_posts' );
+	}
+
+	$create_posts_capability = (string) $post_type_object->cap->create_posts;
+	if ( '' === $create_posts_capability ) {
+		return current_user_can( 'edit_posts' );
+	}
+
+	return current_user_can( $create_posts_capability );
+}
+
+/**
+ * Permission callback for random Pokemon import endpoint.
+ *
+ * @return bool|WP_Error
+ */
+function pokedex_rest_can_import_random_pokemon_from_api(): bool|WP_Error {
+	if ( true === pokedex_current_user_can_import_pokemon() ) {
+		return true;
+	}
+
+	return new WP_Error(
+		'pokedex_forbidden_import_random',
+		'You are not allowed to import random Pokemon.',
+		array( 'status' => 403 )
+	);
 }
 
 /**
@@ -251,6 +311,66 @@ function pokedex_rest_get_random_pokemon(): WP_REST_Response|WP_Error {
 			'card_image_url'    => $card_image_url,
 			'primary_type_name' => $primary_type_name,
 			'pokedex_recent'    => $pokedex_recent,
+		)
+	);
+}
+
+/**
+ * Creates one Pokemon in WordPress from a random Pokemon selected in PokeAPI.
+ *
+ * @param WP_REST_Request $request REST request object.
+ * @return WP_REST_Response|WP_Error
+ */
+function pokedex_rest_create_pokemon_from_pokeapi_random( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+	// Defense in depth: validate again even with permission_callback.
+	if ( false === pokedex_current_user_can_import_pokemon() ) {
+		return new WP_Error(
+			'pokedex_forbidden_import_random',
+			'You are not allowed to import random Pokemon.',
+			array( 'status' => 403 )
+		);
+	}
+
+	$pokemon_name_raw = sanitize_text_field( (string) $request->get_param( 'pokemon_name' ) );
+	$pokemon_url      = esc_url_raw( (string) $request->get_param( 'pokemon_url' ) );
+	$pokemon_slug     = sanitize_title( $pokemon_name_raw );
+
+	if ( '' === $pokemon_slug || '' === $pokemon_url ) {
+		return new WP_Error(
+			'pokedex_invalid_random_payload',
+			'Pokemon random payload is invalid.',
+			array( 'status' => 400 )
+		);
+	}
+
+	$existing = get_page_by_path( $pokemon_slug, OBJECT, POKEDEX_POST_TYPE );
+	if ( $existing instanceof WP_Post ) {
+		return rest_ensure_response(
+			array(
+				'status'       => 'exists',
+				'message'      => 'Pokemon already exists.',
+				'pokemon_name' => (string) $existing->post_title,
+				'pokemon_url'  => esc_url_raw( (string) get_permalink( (int) $existing->ID ) ),
+			)
+		);
+	}
+
+	$pokemon_detail_data = pokedex_get_pokeapi_json( $pokemon_url );
+	if ( true === is_wp_error( $pokemon_detail_data ) ) {
+		return $pokemon_detail_data;
+	}
+
+	$post_id = pokedex_upsert_pokemon_post_from_api_data( $pokemon_detail_data );
+	if ( true === is_wp_error( $post_id ) ) {
+		return $post_id;
+	}
+
+	return rest_ensure_response(
+		array(
+			'status'       => 'created',
+			'message'      => 'Pokemon created successfully.',
+			'pokemon_name' => (string) get_the_title( (int) $post_id ),
+			'pokemon_url'  => esc_url_raw( (string) get_permalink( (int) $post_id ) ),
 		)
 	);
 }

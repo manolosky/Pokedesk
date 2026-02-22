@@ -13,11 +13,11 @@ const RANDOM_POKEMON_ENDPOINT = '/?rest_route=/pokedex/v1/pokemon/random';
 
 const escapeHtml = (value: string): string =>
 	value
-		.replaceAll( '&', '&amp;' )
-		.replaceAll( '<', '&lt;' )
-		.replaceAll( '>', '&gt;' )
-		.replaceAll( '"', '&quot;' )
-		.replaceAll( "'", '&#39;' );
+		.replace( /&/g, '&amp;' )
+		.replace( /</g, '&lt;' )
+		.replace( />/g, '&gt;' )
+		.replace( /"/g, '&quot;' )
+		.replace( /'/g, '&#39;' );
 
 const isRandomPokemonPayload = (payload: unknown): payload is RandomPokemonResponse => {
 	if ( false === ( payload instanceof Object ) || null === payload ) {
@@ -134,3 +134,5 @@ const bindRandomPokemonButton = (): void => {
 };
 
 document.addEventListener( 'DOMContentLoaded', bindRandomPokemonButton );
+
+export {};

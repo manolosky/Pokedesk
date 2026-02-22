@@ -17,6 +17,24 @@ if ( ! function_exists( 'understrap_site_info' ) ) {
 	}
 }
 
+add_action( 'template_redirect', 'pokedex_restrict_pokeapi_random_template_access' );
+/**
+ * Restricts access to PokeAPI random template pages.
+ *
+ * @return void
+ */
+function pokedex_restrict_pokeapi_random_template_access(): void {
+	if ( false === is_page_template( 'page-templates/pokemon-random-from-pokeapi.php' ) ) {
+		return;
+	}
+
+	if ( true === is_user_logged_in() || true === pokedex_current_user_can_import_pokemon() ) {
+		return;
+	}
+
+	auth_redirect();
+}
+
 add_action( 'understrap_site_info', 'understrap_add_site_info' );
 if ( ! function_exists( 'understrap_add_site_info' ) ) {
 	/**

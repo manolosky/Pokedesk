@@ -174,14 +174,6 @@ Example:
 
 - `wp pokedex import-pokemon --limit=50 --offset=0`
 
-Command output:
-
-- Success summary with:
-  - `Processed`
-  - `Created`
-  - `Updated`
-  - `Errors`
-- Any runtime issue is printed as a warning line before the final summary.
 
 #### 2) Cleanup Command: `wp pokedex cleanup-pokemon`
 
@@ -207,3 +199,15 @@ The theme includes a dedicated page template named **Pokemon Random** that allow
 - Method: `GET`
 - Route: `/?rest_route=/pokedex/v1/pokemon/random`
 - Purpose: returns one random published post from the `pokemon` custom post type.
+
+## 9) Page Template: Create new Pokemon From PokeAPI if don't exist
+
+Picks a random Pokémon from PokéAPI and tries to create it in WordPress.
+
+For this template:
+
+- Access is limited to logged-in users with permission to create Pokémon content.
+- The page shows only a simple result message.
+- The result includes the Pokémon detail link in WordPress.
+- If the Pokémon already exists, the page returns an "already exists" message.
+- If the Pokémon is new, the page returns a "created successfully" message.

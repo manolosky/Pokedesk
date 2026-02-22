@@ -72,3 +72,5 @@ const bindOldestVersionButton = (): void => {
 };
 
 document.addEventListener( 'DOMContentLoaded', bindOldestVersionButton );
+
+export {};

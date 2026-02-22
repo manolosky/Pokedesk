@@ -123,3 +123,5 @@ const bootstrapPokemonArchiveFilter = (): void => {
 };
 
 document.addEventListener( 'DOMContentLoaded', bootstrapPokemonArchiveFilter );
+
+export {};
