@@ -1,0 +1,18 @@
+pre-commit:
+  parallel: false
+  commands:
+    phpcbf:
+      glob: "*.php"
+      run: php vendor/bin/phpcbf --extensions=php --warning-severity=8 -s {staged_files}
+    phpcs:
+      glob: "*.php"
+      run: php vendor/bin/phpcs --extensions=php --warning-severity=8 -s {staged_files}
+    phpstan:
+      glob: "*.php"
+      run: php vendor/bin/phpstan analyse --memory-limit=1G {staged_files}
+    eslint:
+      glob: "*.{js,jsx,ts,tsx}"
+      run: npx eslint {staged_files} --fix
+    stylelint:
+      glob: "*.{css,scss}"
+      run: npx stylelint {staged_files} --fix
