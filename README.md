@@ -132,6 +132,7 @@ This theme registers two custom WP-CLI commands:
 
 - `wp pokedex import-pokemon`
 - `wp pokedex cleanup-pokemon`
+
 Both commands are available only when executed in a WordPress + WP-CLI context where the theme is active.
 Their command registration and handlers are implemented in `inc/wp-cli.php`.
 
