@@ -258,3 +258,31 @@ Response fields:
 - `primary_type`
 - `secondary_type`
 - `image_url`
+
+## 11) Architecture and Scalability Notes
+
+### 1) Integrating DAPI (or similar APIs)
+
+Yes, it is possible to integrate DAPI or other providers.
+
+Recommended approach:
+
+- Define one **common data model** (canonical schema) for Pokemon data used by this project.
+- Add one adapter per provider (for example, `PokeAPIAdapter`, `DAPIAdapter`) to map provider payloads into that common model.
+- Keep business logic and persistence provider-agnostic by consuming only normalized data.
+- Centralize validation and sanitization before writing to WordPress.
+- Add resilience patterns (timeouts, retries, fallback strategy, and structured logging) for external API calls.
+
+With this structure, adding a new provider only requires a new adapter and mapping rules, without changing core import or storage flows.
+
+### 2) High traffic and heavy DB usage
+
+If traffic grows significantly, apply improvements in layers:
+
+- **Infrastructure**: scale WordPress hosting horizontally, tune PHP-FPM, and use a managed database setup.
+- **Caching**: enable full-page cache, persistent object cache (Redis/Memcached), and REST response caching where applicable.
+- **Static delivery**: serve assets through a CDN with proper cache headers.
+- **Query optimization**: reduce expensive queries, request only required fields (`ids` when possible), paginate aggressively, and avoid unnecessary full scans.
+- **Theme scope cleanup**: remove unused templates/features inherited from the base theme to reduce runtime overhead.
+- **Asset optimization**: minify and optimize CSS/JS/images and keep bundles as small as possible.
+- **Observability**: monitor slow queries, cache hit ratio, and endpoint latency to guide continuous tuning.
