@@ -279,7 +279,7 @@ With this structure, adding a new provider only requires a new adapter and mappi
 
 If traffic grows significantly, apply improvements in layers:
 
-- **Infrastructure**: scale WordPress hosting horizontally, tune PHP-FPM, and use a managed database setup.
+- **Infrastructure**: scale WordPress hosting horizontally, tune PHP-FPM, and use a managed database setup, this is not part of my skill since is in the hosting side, but that must to be a suggestion.
 - **Caching**: enable full-page cache, persistent object cache (Redis/Memcached), and REST response caching where applicable.
 - **Static delivery**: serve assets through a CDN with proper cache headers.
 - **Query optimization**: reduce expensive queries, request only required fields (`ids` when possible), paginate aggressively, and avoid unnecessary full scans.
