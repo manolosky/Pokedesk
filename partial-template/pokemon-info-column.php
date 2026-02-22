@@ -57,13 +57,7 @@ $pokedex_recent      = (int) ( $args['pokedex_recent'] ?? 0 );
 		<div class="badge text-bg-dark fs-6 fw-medium px-3 py-2 rounded-pill d-inline-flex align-items-center gap-2">
 			<i class="fa-solid fa-hashtag" aria-hidden="true"></i>
 			<?php
-			echo esc_html(
-				sprintf(
-					/* translators: %d: Pokedex number from most recent version. */
-					__( 'Most recent Pokedex: %d', 'pokedex' ),
-					$pokedex_recent
-				)
-			);
+			echo esc_html( sprintf( 'Most recent Pokedex: %d', (string) $pokedex_recent ) );
 			?>
 		</div>
 		<button type="button" class="btn btn-outline-primary btn-sm d-inline-flex align-items-center gap-2">
