@@ -11774,6 +11774,39 @@ a.skip-link:not(:focus):not(:focus-within) {
   margin-left: 0;
 }
 
+:root,
+[data-bs-theme=dark] {
+  --bs-body-bg: #0b0d10;
+  --bs-body-color: #e7eaee;
+  --bs-emphasis-color: #ffffff;
+  --bs-secondary-color: #b7bec8;
+  --bs-secondary-bg: #13171d;
+  --bs-tertiary-bg: #1b2129;
+  --bs-border-color: #252d38;
+  --bs-primary: #f0b90b;
+  --bs-primary-rgb: 240, 185, 11;
+  --bs-warning: #ffd24a;
+  --bs-warning-rgb: 255, 210, 74;
+  --bs-link-color: #ffd24a;
+  --bs-link-hover-color: #ffe18a;
+}
+
+.btn, .woocommerce-info a.button, .woocommerce-notices-wrapper .woocommerce-message a.button, .wpcf7 input[type=submit],
+.wp-block-button__link {
+  --bs-btn-color: #111111;
+  --bs-btn-bg: #f0b90b;
+  --bs-btn-border-color: #f0b90b;
+  --bs-btn-hover-color: #111111;
+  --bs-btn-hover-bg: #ffd24a;
+  --bs-btn-hover-border-color: #ffd24a;
+  --bs-btn-active-color: #111111;
+  --bs-btn-active-bg: #d8a000;
+  --bs-btn-active-border-color: #d8a000;
+  --bs-btn-disabled-color: #111111;
+  --bs-btn-disabled-bg: #ffe18a;
+  --bs-btn-disabled-border-color: #ffe18a;
+}
+
 .has-blue-color,
 .has-blue-color:visited {
   color: #0d6efd;
@@ -11972,114 +12005,114 @@ a.skip-link:not(:focus):not(:focus-within) {
 
 .has-primary-color,
 .has-primary-color:visited {
-  color: #5533ff;
+  color: #f0b90b;
 }
 
 .has-primary-background-color {
-  background-color: #5533ff;
-  border-color: #5533ff;
+  background-color: #f0b90b;
+  border-color: #f0b90b;
 }
 
 .wp-block-button:hover .wp-block-button__link.has-white-background-color.has-primary-color {
-  color: #5533ff;
+  color: #f0b90b;
 }
 
 .has-secondary-color,
 .has-secondary-color:visited {
-  color: #6c757d;
+  color: #313b48;
 }
 
 .has-secondary-background-color {
-  background-color: #6c757d;
-  border-color: #6c757d;
+  background-color: #313b48;
+  border-color: #313b48;
 }
 
 .wp-block-button:hover .wp-block-button__link.has-white-background-color.has-secondary-color {
-  color: #6c757d;
+  color: #313b48;
 }
 
 .has-success-color,
 .has-success-color:visited {
-  color: #198754;
+  color: #55c77a;
 }
 
 .has-success-background-color {
-  background-color: #198754;
-  border-color: #198754;
+  background-color: #55c77a;
+  border-color: #55c77a;
 }
 
 .wp-block-button:hover .wp-block-button__link.has-white-background-color.has-success-color {
-  color: #198754;
+  color: #55c77a;
 }
 
 .has-info-color,
 .has-info-color:visited {
-  color: #0dcaf0;
+  color: #58b7ff;
 }
 
 .has-info-background-color {
-  background-color: #0dcaf0;
-  border-color: #0dcaf0;
+  background-color: #58b7ff;
+  border-color: #58b7ff;
 }
 
 .wp-block-button:hover .wp-block-button__link.has-white-background-color.has-info-color {
-  color: #0dcaf0;
+  color: #58b7ff;
 }
 
 .has-warning-color,
 .has-warning-color:visited {
-  color: #ffc107;
+  color: #ffd24a;
 }
 
 .has-warning-background-color {
-  background-color: #ffc107;
-  border-color: #ffc107;
+  background-color: #ffd24a;
+  border-color: #ffd24a;
 }
 
 .wp-block-button:hover .wp-block-button__link.has-white-background-color.has-warning-color {
-  color: #ffc107;
+  color: #ffd24a;
 }
 
 .has-danger-color,
 .has-danger-color:visited {
-  color: #dc3545;
+  color: #ff6b6b;
 }
 
 .has-danger-background-color {
-  background-color: #dc3545;
-  border-color: #dc3545;
+  background-color: #ff6b6b;
+  border-color: #ff6b6b;
 }
 
 .wp-block-button:hover .wp-block-button__link.has-white-background-color.has-danger-color {
-  color: #dc3545;
+  color: #ff6b6b;
 }
 
 .has-light-color,
 .has-light-color:visited {
-  color: #f8f9fa;
+  color: #e7eaee;
 }
 
 .has-light-background-color {
-  background-color: #f8f9fa;
-  border-color: #f8f9fa;
+  background-color: #e7eaee;
+  border-color: #e7eaee;
 }
 
 .wp-block-button:hover .wp-block-button__link.has-white-background-color.has-light-color {
-  color: #f8f9fa;
+  color: #e7eaee;
 }
 
 .has-dark-color,
 .has-dark-color:visited {
-  color: #212529;
+  color: #0b0d10;
 }
 
 .has-dark-background-color {
-  background-color: #212529;
-  border-color: #212529;
+  background-color: #0b0d10;
+  border-color: #0b0d10;
 }
 
 .wp-block-button:hover .wp-block-button__link.has-white-background-color.has-dark-color {
-  color: #212529;
+  color: #0b0d10;
 }
 
 figure.wp-block-image,
@@ -15277,6 +15310,50 @@ figure.woocommerce-product-gallery__wrapper {
   margin: 0;
   overflow: visible;
   clip: auto;
+}
+
+.pokemon-archive-card__image {
+  filter: grayscale(100%);
+  transition: filter 0.3s ease-in-out;
+}
+.pokemon-archive-card:hover .pokemon-archive-card__image, .pokemon-archive-card:focus-within .pokemon-archive-card__image {
+  filter: grayscale(0%);
+}
+
+.pokemon-single__image {
+  mix-blend-mode: multiply;
+  filter: contrast(1.12) saturate(1.1);
+}
+
+.custom-logo-link--max-width {
+  display: inline-block;
+  max-width: 100px;
+}
+.custom-logo-link--max-width img {
+  width: 100%;
+  height: auto;
+}
+
+.pagination .page-link {
+  color: #111111;
+  background-color: #f0b90b;
+  border-color: #f0b90b;
+}
+.pagination .page-link:hover,
+.pagination .page-link:focus {
+  color: #111111;
+  background-color: #ffd24a;
+  border-color: #ffd24a;
+}
+.pagination .page-item.active .page-link {
+  color: #111111;
+  background-color: #d8a000;
+  border-color: #d8a000;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus {
+  text-decoration: underline;
 }
 
 /*# sourceMappingURL=theme.css.map*/

@@ -209,6 +209,11 @@ if ( ! class_exists( 'Understrap_WP_Bootstrap_Navwalker' ) ) {
 
 			$atts['aria-current'] = $item->current ? 'page' : '';
 
+			// Ensure the primary menu items keep Bootstrap helper text-dark.
+			if ( isset( $args->menu_id ) && 'main-menu' === $args->menu_id ) {
+				$atts['class'] = trim( $atts['class'] . ' text-dark' );
+			}
+
 			// update atts of this item based on any custom linkmod classes.
 			$atts = self::update_atts_for_linkmod_type( $atts, $linkmod_classes );
 			// Allow filtering of the $atts array before using it.

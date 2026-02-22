@@ -16,7 +16,7 @@ $pokedex_recent      = (int) ( $args['pokedex_recent'] ?? 0 );
 $pokemon_post_id     = (int) ( $args['post_id'] ?? 0 );
 ?>
 
-<div class="col-12 col-lg-7">
+<div class="col-12 col-lg-7 text-dark">
 	<header class="mb-3">
 		<h1 class="h2 fw-bold mb-0 d-flex align-items-center gap-2">
 			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" width="20" height="20" aria-hidden="true" focusable="false">
@@ -27,17 +27,17 @@ $pokemon_post_id     = (int) ( $args['post_id'] ?? 0 );
 	</header>
 
 	<section class="mb-4">
-		<h2 class="h6 text-uppercase text-body-secondary fw-semibold mb-2 d-flex align-items-center gap-2">
+		<h2 class="h6 text-uppercase text-dark fw-semibold mb-2 d-flex align-items-center gap-2">
 			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="16" height="16" aria-hidden="true" focusable="false">
 				<path d="M288 64c0 17.7-14.3 32-32 32L32 96C14.3 96 0 81.7 0 64S14.3 32 32 32l224 0c17.7 0 32 14.3 32 32zm0 256c0 17.7-14.3 32-32 32L32 352c-17.7 0-32-14.3-32-32s14.3-32 32-32l224 0c17.7 0 32 14.3 32 32zM0 192c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 224c-17.7 0-32-14.3-32-32zM448 448c0 17.7-14.3 32-32 32L32 480c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/>
 			</svg>
 			<?php esc_html_e( 'Description', 'pokedex' ); ?>
 		</h2>
-		<div class="mb-0 text-body"><?php echo wp_kses_post( wpautop( $description ) ); ?></div>
+		<div class="mb-0 text-dark"><?php echo wp_kses_post( wpautop( $description ) ); ?></div>
 	</section>
 
 	<section class="mb-4">
-		<h2 class="h6 text-uppercase text-body-secondary fw-semibold mb-2 d-flex align-items-center gap-2">
+		<h2 class="h6 text-uppercase text-dark fw-semibold mb-2 d-flex align-items-center gap-2">
 			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="16" height="16" aria-hidden="true" focusable="false">
 				<path d="M232.5 5.2c14.9-6.9 32.1-6.9 47 0l218.6 101c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L13.9 149.8C5.4 145.8 0 137.3 0 128s5.4-17.9 13.9-21.8L232.5 5.2zM48.1 218.4l164.3 75.9c27.7 12.8 59.6 12.8 87.3 0l164.3-75.9 34.1 15.8c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L13.9 277.8C5.4 273.8 0 265.3 0 256s5.4-17.9 13.9-21.8l34.1-15.8zM13.9 362.2l34.1-15.8 164.3 75.9c27.7 12.8 59.6 12.8 87.3 0l164.3-75.9 34.1 15.8c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L13.9 405.8C5.4 401.8 0 393.3 0 384s5.4-17.9 13.9-21.8z"/>
 			</svg>
@@ -55,7 +55,7 @@ $pokemon_post_id     = (int) ( $args['post_id'] ?? 0 );
 				</span>
 			<?php endif; ?>
 			<?php if ( '' === $primary_type_name && '' === $secondary_type_name ) : ?>
-				<span class="text-body-secondary"><?php esc_html_e( 'No types available.', 'pokedex' ); ?></span>
+				<span class="text-dark"><?php esc_html_e( 'No types available.', 'pokedex' ); ?></span>
 			<?php endif; ?>
 		</div>
 	</section>
@@ -75,6 +75,6 @@ $pokemon_post_id     = (int) ( $args['post_id'] ?? 0 );
 			</svg>
 			<?php esc_html_e( 'Get oldest version', 'pokedex' ); ?>
 		</button>
-		<span class="small text-body-secondary d-none" data-role="pokemon-oldest-version-result" aria-live="polite"></span>
+		<span class="small text-dark d-none" data-role="pokemon-oldest-version-result" aria-live="polite"></span>
 	</section>
 </div>

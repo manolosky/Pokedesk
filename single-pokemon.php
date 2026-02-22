@@ -19,9 +19,9 @@ if ( false === $pokemon_archive_link ) {
 
 <div class="wrapper" id="single-pokemon-wrapper">
 	<div class="<?php echo esc_attr( $container ); ?>" id="content" tabindex="-1">
-		<main class="site-main pb-4 pb-lg-5" id="main">
+		<main class="site-main pb-4 pb-lg-5 text-dark" id="main">
 			<div class="mb-4 mt-2">
-				<a class="link-secondary link-underline link-underline-opacity-0 link-underline-opacity-100-hover d-inline-flex align-items-center gap-2 fw-semibold" href="<?php echo esc_url( $pokemon_archive_link ); ?>">
+				<a class="text-yellow link-underline link-underline-opacity-0 link-underline-opacity-100-hover d-inline-flex align-items-center gap-2 fw-light" href="<?php echo esc_url( $pokemon_archive_link ); ?>">
 					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="14" height="14" aria-hidden="true" focusable="false">
 						<path d="M7 239c-9.4 9.4-9.4 24.6 0 33.9L175 441c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L81.9 280 488 280c13.3 0 24-10.7 24-24s-10.7-24-24-24L81.9 232 209 105c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L7 239z"/>
 					</svg>
@@ -80,7 +80,7 @@ if ( false === $pokemon_archive_link ) {
 				);
 				?>
 				<article <?php post_class( 'card border-0 rounded-2 overflow-hidden' ); ?> id="post-<?php the_ID(); ?>">
-					<div class="card-body p-2 px-md-4 px-xl-5">
+					<div class="card-body p-4 px-md-4 px-xl-5">
 						<div class="row g-4 g-xl-5 align-items-center">
 							<?php get_template_part( 'partial-template/pokemon', 'image-column', $template_data ); ?>
 							<?php get_template_part( 'partial-template/pokemon', 'info-column', $template_data ); ?>

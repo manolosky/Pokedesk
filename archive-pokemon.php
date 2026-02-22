@@ -45,7 +45,7 @@ $container = get_theme_mod( 'understrap_container_type' );
 					<?php endwhile; ?>
 				</div>
 
-				<div class="mt-4">
+				<div class="mt-4 text-dark">
 					<?php understrap_pagination(); ?>
 				</div>
 			<?php else : ?>

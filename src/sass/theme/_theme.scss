@@ -1,1 +1,54 @@
-// This is an empty scss file for your custom styles - Please add your super duper awesome mega design styles here
+.pokemon-archive-card {
+	&__image {
+		filter: grayscale(100%);
+		transition: filter 0.3s ease-in-out;
+	}
+
+	&:hover &__image,
+	&:focus-within &__image {
+		filter: grayscale(0%);
+	}
+}
+
+.pokemon-single__image {
+	mix-blend-mode: multiply;
+	filter: contrast(1.12) saturate(1.1);
+}
+
+.custom-logo-link--max-width {
+	display: inline-block;
+	max-width: 100px;
+
+	img {
+		width: 100%;
+		height: auto;
+	}
+}
+
+.pagination {
+	.page-link {
+		color: #111111;
+		background-color: #f0b90b;
+		border-color: #f0b90b;
+	}
+
+	.page-link:hover,
+	.page-link:focus {
+		color: #111111;
+		background-color: #ffd24a;
+		border-color: #ffd24a;
+	}
+
+	.page-item.active .page-link {
+		color: #111111;
+		background-color: #d8a000;
+		border-color: #d8a000;
+	}
+}
+
+.navbar-nav {
+	.nav-link:hover,
+	.nav-link:focus {
+		text-decoration: underline;
+	}
+}

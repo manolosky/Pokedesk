@@ -1,6 +1,78 @@
 @use "sass:map";
 
-$merged-colors: map.merge($colors, $theme-colors);
+$dark-palette: (
+	"900": #0b0d10,
+	"800": #13171d,
+	"700": #1b2129,
+	"600": #252d38,
+	"500": #313b48,
+	"400": #4f5d6f,
+	"300": #7d8896,
+	"200": #b7bec8,
+	"100": #e7eaee
+);
+
+$yellow-palette: (
+	"900": #5c4300,
+	"800": #7a5800,
+	"700": #996f00,
+	"600": #b78800,
+	"500": #d8a000,
+	"400": #f0b90b,
+	"300": #ffd24a,
+	"200": #ffe18a,
+	"100": #fff3cc
+);
+
+$custom-colors: (
+	"primary": map.get($yellow-palette, "400"),
+	"secondary": map.get($dark-palette, "500"),
+	"success": #55c77a,
+	"info": #58b7ff,
+	"warning": map.get($yellow-palette, "300"),
+	"danger": #ff6b6b,
+	"light": map.get($dark-palette, "100"),
+	"dark": map.get($dark-palette, "900")
+);
+
+$merged-colors: map.merge(map.merge($colors, $theme-colors), $custom-colors);
+
+// Bootstrap 5 dark mode tokens override.
+:root,
+[data-bs-theme="dark"] {
+	--bs-body-bg: #{map.get($dark-palette, "900")};
+	--bs-body-color: #{map.get($dark-palette, "100")};
+	--bs-emphasis-color: #ffffff;
+	--bs-secondary-color: #{map.get($dark-palette, "200")};
+	--bs-secondary-bg: #{map.get($dark-palette, "800")};
+	--bs-tertiary-bg: #{map.get($dark-palette, "700")};
+	--bs-border-color: #{map.get($dark-palette, "600")};
+
+	--bs-primary: #{map.get($yellow-palette, "400")};
+	--bs-primary-rgb: 240, 185, 11;
+	--bs-warning: #{map.get($yellow-palette, "300")};
+	--bs-warning-rgb: 255, 210, 74;
+
+	--bs-link-color: #{map.get($yellow-palette, "300")};
+	--bs-link-hover-color: #{map.get($yellow-palette, "200")};
+}
+
+// Keep all action buttons consistently yellow with black text.
+.btn,
+.wp-block-button__link {
+	--bs-btn-color: #111111;
+	--bs-btn-bg: #{map.get($yellow-palette, "400")};
+	--bs-btn-border-color: #{map.get($yellow-palette, "400")};
+	--bs-btn-hover-color: #111111;
+	--bs-btn-hover-bg: #{map.get($yellow-palette, "300")};
+	--bs-btn-hover-border-color: #{map.get($yellow-palette, "300")};
+	--bs-btn-active-color: #111111;
+	--bs-btn-active-bg: #{map.get($yellow-palette, "500")};
+	--bs-btn-active-border-color: #{map.get($yellow-palette, "500")};
+	--bs-btn-disabled-color: #111111;
+	--bs-btn-disabled-bg: #{map.get($yellow-palette, "200")};
+	--bs-btn-disabled-border-color: #{map.get($yellow-palette, "200")};
+}
 
 @each $name, $color in $merged-colors {
 

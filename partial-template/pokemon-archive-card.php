@@ -32,21 +32,23 @@ if ( '' !== $remote_image ) {
 
 ?>
 
-<article class="card border rounded-2 shadow-sm h-100 bg-body-tertiary overflow-hidden">
+<article class="pokemon-archive-card card border rounded-2 shadow-sm h-100 bg-body-tertiary overflow-hidden text-dark">
 	<?php if ( '' !== $card_image_url ) : ?>
-		<a href="<?php echo esc_url( $permalink ); ?>" class="d-block p-3 pb-0">
-			<img
-				src="<?php echo esc_url( $card_image_url ); ?>"
-				alt="<?php echo esc_attr( $post_title ); ?>"
-				class="img-fluid rounded-2 object-fit-contain w-100"
-				loading="lazy"
-			/>
+		<a href="<?php echo esc_url( $permalink ); ?>" class="pokemon-archive-card__image-link d-block p-3 pb-0">
+			<div class="ratio ratio-16x9">
+				<img
+					src="<?php echo esc_url( $card_image_url ); ?>"
+					alt="<?php echo esc_attr( $post_title ); ?>"
+					class="pokemon-archive-card__image rounded-2 object-fit-contain w-100 h-100"
+					loading="lazy"
+				/>
+			</div>
 		</a>
 	<?php endif; ?>
 
-	<div class="card-body d-flex flex-column p-3">
+	<div class="card-body d-flex flex-column p-3 text-dark">
 		<h2 class="h6 fw-bold mb-2">
-			<a href="<?php echo esc_url( $permalink ); ?>" class="stretched-link text-decoration-none text-body">
+			<a href="<?php echo esc_url( $permalink ); ?>" class="stretched-link text-decoration-none text-dark">
 				<?php echo esc_html( $post_title ); ?>
 			</a>
 		</h2>
