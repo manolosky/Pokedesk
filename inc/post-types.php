@@ -60,6 +60,10 @@ if ( false === function_exists( 'pokedex_register_pokemon_post_type' ) ) {
 			'hierarchical'       => false,
 			'menu_position'      => 20,
 			'menu_icon'          => 'dashicons-pets',
+			'taxonomies'         => array(
+				'pokemon-type',
+				'pokemon-attack',
+			),
 			'supports'           => array(
 				'title',
 				'editor',
