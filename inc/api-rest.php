@@ -30,6 +30,16 @@ function pokedex_register_rest_routes() {
 			),
 		)
 	);
+
+	register_rest_route(
+		'pokedex/v1',
+		'/pokemon/random',
+		array(
+			'methods'             => WP_REST_Server::READABLE,
+			'callback'            => 'pokedex_rest_get_random_pokemon',
+			'permission_callback' => '__return_true',
+		)
+	);
 }
 
 /**
@@ -179,6 +189,68 @@ function pokedex_rest_get_pokemon_oldest_version( WP_REST_Request $request ): WP
 			'oldest_pokedex_number' => $oldest_pokedex_number,
 			'oldest_version_id'     => $oldest_version_id,
 			'oldest_version_name'   => $oldest_version_name,
+		)
+	);
+}
+
+/**
+ * Returns one random Pokemon post card payload.
+ *
+ * @return WP_REST_Response|WP_Error
+ */
+function pokedex_rest_get_random_pokemon(): WP_REST_Response|WP_Error {
+	$pokemon_posts = get_posts(
+		array(
+			'post_type'      => POKEDEX_POST_TYPE,
+			'post_status'    => 'publish',
+			'posts_per_page' => 1,
+			'orderby'        => 'rand',
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+		)
+	);
+
+	if ( true === empty( $pokemon_posts ) ) {
+		return new WP_Error( 'pokedex_random_not_found', 'No Pokemon posts found.', array( 'status' => 404 ) );
+	}
+
+	$post_id = (int) $pokemon_posts[0];
+	if ( 1 > $post_id ) {
+		return new WP_Error( 'pokedex_random_invalid_id', 'Invalid random Pokemon post ID.', array( 'status' => 500 ) );
+	}
+
+	$post = get_post( $post_id );
+	if ( false === ( $post instanceof WP_Post ) || POKEDEX_POST_TYPE !== $post->post_type ) {
+		return new WP_Error( 'pokedex_random_invalid_post', 'Random Pokemon post is invalid.', array( 'status' => 500 ) );
+	}
+
+	$remote_image_url = (string) get_post_meta( $post_id, POKEDEX_META_REMOTE_IMAGE_URL, true );
+	$primary_type_id  = (int) get_post_meta( $post_id, POKEDEX_META_PRIMARY_TYPE, true );
+	$pokedex_recent   = (int) get_post_meta( $post_id, POKEDEX_META_POKEDEX_RECENT, true );
+
+	$primary_type_name = '';
+	if ( 0 < $primary_type_id ) {
+		$primary_term = get_term( $primary_type_id, POKEDEX_TAXONOMY_TYPE );
+		if ( $primary_term instanceof WP_Term ) {
+			$primary_type_name = sanitize_text_field( (string) $primary_term->name );
+		}
+	}
+
+	$card_image_url = '';
+	if ( '' !== $remote_image_url ) {
+		$card_image_url = esc_url_raw( $remote_image_url );
+	} elseif ( true === has_post_thumbnail( $post_id ) ) {
+		$card_image_url = esc_url_raw( (string) get_the_post_thumbnail_url( $post_id, 'medium_large' ) );
+	}
+
+	return rest_ensure_response(
+		array(
+			'post_id'           => $post_id,
+			'title'             => sanitize_text_field( (string) get_the_title( $post_id ) ),
+			'permalink'         => esc_url_raw( (string) get_permalink( $post_id ) ),
+			'card_image_url'    => $card_image_url,
+			'primary_type_name' => $primary_type_name,
+			'pokedex_recent'    => $pokedex_recent,
 		)
 	);
 }

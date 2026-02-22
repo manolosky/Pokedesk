@@ -126,14 +126,12 @@ This project currently relies on static validation tools as the initial quality 
 - `pokemon_secondary_type_term_id` (integer)
   - Stores the secondary type term ID based on PokéAPI `types[].slot` order.
 
-
 ### WP-CLI Commands
 
 This theme registers two custom WP-CLI commands:
 
 - `wp pokedex import-pokemon`
 - `wp pokedex cleanup-pokemon`
-
 Both commands are available only when executed in a WordPress + WP-CLI context where the theme is active.
 Their command registration and handlers are implemented in `inc/wp-cli.php`.
 
@@ -199,3 +197,13 @@ Behavior:
 Example:
 
 - `wp pokedex cleanup-pokemon`
+
+## 8) Page Template: Pokemon Random
+
+The theme includes a dedicated page template named **Pokemon Random** that allows visitors to fetch and display a random Pokémon card on demand.
+
+### REST Endpoint
+
+- Method: `GET`
+- Route: `/?rest_route=/pokedex/v1/pokemon/random`
+- Purpose: returns one random published post from the `pokemon` custom post type.

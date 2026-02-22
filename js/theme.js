@@ -132,6 +132,100 @@ document.addEventListener('DOMContentLoaded', bootstrapPokemonArchiveFilter);
 
 /***/ },
 
+/***/ "./src/ts/pokemon-random.ts"
+/*!**********************************!*\
+  !*** ./src/ts/pokemon-random.ts ***!
+  \**********************************/
+() {
+
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+var RANDOM_POKEMON_BUTTON_SELECTOR = '[data-role="pokemon-random-button"]';
+var RANDOM_POKEMON_RESULTS_SELECTOR = '[data-role="pokemon-random-results"]';
+var RANDOM_POKEMON_ENDPOINT = '/?rest_route=/pokedex/v1/pokemon/random';
+var escapeHtml = function escapeHtml(value) {
+  return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+};
+var isRandomPokemonPayload = function isRandomPokemonPayload(payload) {
+  if (false === payload instanceof Object || null === payload) {
+    return false;
+  }
+  var record = payload;
+  return 'number' === typeof record.post_id && 'string' === typeof record.title && 'string' === typeof record.permalink && 'string' === typeof record.card_image_url && 'string' === typeof record.primary_type_name && 'number' === typeof record.pokedex_recent;
+};
+var buildRandomPokemonCardMarkup = function buildRandomPokemonCardMarkup(payload) {
+  var safeTitle = escapeHtml(payload.title);
+  var safePermalink = escapeHtml(payload.permalink);
+  var safeImageUrl = escapeHtml(payload.card_image_url);
+  var safePrimaryType = escapeHtml(payload.primary_type_name);
+  var recentNumber = Number.isInteger(payload.pokedex_recent) ? payload.pokedex_recent : 0;
+  var imageMarkup = '' !== payload.card_image_url ? "\n\t\t\t\t<a href=\"".concat(safePermalink, "\" class=\"d-block p-3 pb-0\">\n\t\t\t\t\t<img\n\t\t\t\t\t\tsrc=\"").concat(safeImageUrl, "\"\n\t\t\t\t\t\talt=\"").concat(safeTitle, "\"\n\t\t\t\t\t\tclass=\"img-fluid rounded-2 object-fit-contain w-100\"\n\t\t\t\t\t\tloading=\"lazy\"\n\t\t\t\t\t/>\n\t\t\t\t</a>\n\t\t\t") : '';
+  var primaryTypeMarkup = '' !== payload.primary_type_name ? "\n\t\t\t\t<span class=\"badge text-bg-primary rounded-2 px-2 py-1\">\n\t\t\t\t\tPrimary: ".concat(safePrimaryType, "\n\t\t\t\t</span>\n\t\t\t") : '';
+  var recentMarkup = 0 < recentNumber ? "\n\t\t\t\t<span class=\"badge text-bg-dark rounded-2 px-2 py-1\">\n\t\t\t\t\tRecent: ".concat(recentNumber, "\n\t\t\t\t</span>\n\t\t\t") : '';
+  return "\n\t\t<div class=\"col\">\n\t\t\t<article class=\"card border rounded-2 shadow-sm h-100 bg-body-tertiary overflow-hidden\">\n\t\t\t\t".concat(imageMarkup, "\n\t\t\t\t<div class=\"card-body d-flex flex-column p-3\">\n\t\t\t\t\t<h2 class=\"h6 fw-bold mb-2\">\n\t\t\t\t\t\t<a href=\"").concat(safePermalink, "\" class=\"stretched-link text-decoration-none text-body\">\n\t\t\t\t\t\t\t").concat(safeTitle, "\n\t\t\t\t\t\t</a>\n\t\t\t\t\t</h2>\n\t\t\t\t\t<div class=\"mt-auto d-flex flex-wrap gap-2\">\n\t\t\t\t\t\t").concat(primaryTypeMarkup, "\n\t\t\t\t\t\t").concat(recentMarkup, "\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t</article>\n\t\t</div>\n\t");
+};
+var bindRandomPokemonButton = function bindRandomPokemonButton() {
+  var buttonElement = document.querySelector(RANDOM_POKEMON_BUTTON_SELECTOR);
+  var resultsElement = document.querySelector(RANDOM_POKEMON_RESULTS_SELECTOR);
+  if (null === buttonElement || null === resultsElement) {
+    return;
+  }
+  buttonElement.addEventListener('click', /*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
+    var response, payload, _t;
+    return _regenerator().w(function (_context) {
+      while (1) switch (_context.p = _context.n) {
+        case 0:
+          buttonElement.disabled = true;
+          _context.p = 1;
+          _context.n = 2;
+          return fetch(RANDOM_POKEMON_ENDPOINT, {
+            method: 'GET',
+            headers: {
+              Accept: 'application/json'
+            }
+          });
+        case 2:
+          response = _context.v;
+          if (!(false === response.ok)) {
+            _context.n = 3;
+            break;
+          }
+          return _context.a(2);
+        case 3:
+          _context.n = 4;
+          return response.json();
+        case 4:
+          payload = _context.v;
+          if (!(false === isRandomPokemonPayload(payload))) {
+            _context.n = 5;
+            break;
+          }
+          return _context.a(2);
+        case 5:
+          resultsElement.innerHTML = buildRandomPokemonCardMarkup(payload);
+          resultsElement.classList.remove('d-none');
+          _context.n = 7;
+          break;
+        case 6:
+          _context.p = 6;
+          _t = _context.v;
+          return _context.a(2);
+        case 7:
+          _context.p = 7;
+          buttonElement.disabled = false;
+          return _context.f(7);
+        case 8:
+          return _context.a(2);
+      }
+    }, _callee, null, [[1, 6, 7, 8]]);
+  })));
+};
+document.addEventListener('DOMContentLoaded', bindRandomPokemonButton);
+
+/***/ },
+
 /***/ "./src/ts/single-pokemon-oldest-version.ts"
 /*!*************************************************!*\
   !*** ./src/ts/single-pokemon-oldest-version.ts ***!
@@ -233,6 +327,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _archive_pokemon_filter__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_archive_pokemon_filter__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _single_pokemon_oldest_version__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./single-pokemon-oldest-version */ "./src/ts/single-pokemon-oldest-version.ts");
 /* harmony import */ var _single_pokemon_oldest_version__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_single_pokemon_oldest_version__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _pokemon_random__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./pokemon-random */ "./src/ts/pokemon-random.ts");
+/* harmony import */ var _pokemon_random__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_pokemon_random__WEBPACK_IMPORTED_MODULE_2__);
+
 
 
 
