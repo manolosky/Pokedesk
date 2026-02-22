@@ -14,6 +14,7 @@ const POKEDEX_META_POKEDEX_RECENT   = 'pokemon_pokedex_number_most_recent_versio
 const POKEDEX_META_PRIMARY_TYPE     = 'pokemon_primary_type_term_id';
 const POKEDEX_META_SECONDARY_TYPE   = 'pokemon_secondary_type_term_id';
 const POKEDEX_META_REMOTE_IMAGE_URL = 'pokemon_image_url';
+const POKEDEX_ATTACK_META_VERSION   = 'pokemon_attack_version_name';
 
 add_action( 'init', 'pokedex_register_pokemon_fields' );
 add_action( 'add_meta_boxes', 'pokedex_add_pokemon_fields_metabox' );
@@ -91,6 +92,18 @@ if ( false === function_exists( 'pokedex_register_pokemon_fields' ) ) {
 				'single'            => true,
 				'show_in_rest'      => true,
 				'sanitize_callback' => 'esc_url_raw',
+				'auth_callback'     => static fn() => current_user_can( 'edit_posts' ),
+			)
+		);
+
+		register_term_meta(
+			POKEDEX_TAXONOMY_ATTACK,
+			POKEDEX_ATTACK_META_VERSION,
+			array(
+				'type'              => 'string',
+				'single'            => true,
+				'show_in_rest'      => true,
+				'sanitize_callback' => 'sanitize_text_field',
 				'auth_callback'     => static fn() => current_user_can( 'edit_posts' ),
 			)
 		);

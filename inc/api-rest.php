@@ -190,6 +190,69 @@ function pokedex_ensure_term( string $taxonomy, string $name ): int {
 }
 
 /**
+ * Resolves attack extra data from ability endpoint.
+ *
+ * @param string $ability_url Ability URL from PokeAPI.
+ * @return array{version_name:string,description:string}
+ */
+function pokedex_resolve_attack_term_meta( string $ability_url ): array {
+	$defaults = array(
+		'version_name' => '',
+		'description'  => '',
+	);
+
+	if ( '' === $ability_url ) {
+		return $defaults;
+	}
+
+	$ability_data = pokedex_get_pokeapi_json( $ability_url );
+	if ( true === is_wp_error( $ability_data ) ) {
+		return $defaults;
+	}
+
+	$version_name = '';
+	if ( true === isset( $ability_data['flavor_text_entries'] ) && true === is_array( $ability_data['flavor_text_entries'] ) ) {
+		foreach ( $ability_data['flavor_text_entries'] as $entry ) {
+			if (
+				false === isset(
+					$entry['language']['name'],
+					$entry['version_group']['name']
+				)
+			) {
+				continue;
+			}
+
+			if ( 'en' !== (string) $entry['language']['name'] ) {
+				continue;
+			}
+
+			$version_name = sanitize_text_field( (string) $entry['version_group']['name'] );
+		}
+	}
+
+	$description = '';
+	if ( true === isset( $ability_data['effect_entries'] ) && true === is_array( $ability_data['effect_entries'] ) ) {
+		foreach ( $ability_data['effect_entries'] as $entry ) {
+			if ( false === isset( $entry['language']['name'], $entry['short_effect'] ) ) {
+				continue;
+			}
+
+			if ( 'en' !== (string) $entry['language']['name'] ) {
+				continue;
+			}
+
+			$description = sanitize_text_field( (string) $entry['short_effect'] );
+			break;
+		}
+	}
+
+	return array(
+		'version_name' => $version_name,
+		'description'  => $description,
+	);
+}
+
+/**
  * Stores the remote Pokemon image URL in post meta.
  *
  * @param int    $post_id Pokemon post ID.
@@ -265,6 +328,26 @@ function pokedex_upsert_pokemon_post_from_api_data( array $pokemon_data ): int|W
 			$term_id = pokedex_ensure_term( POKEDEX_TAXONOMY_ATTACK, (string) $ability_item['ability']['name'] );
 			if ( 0 < $term_id ) {
 				$attack_terms[] = $term_id;
+
+				$ability_url = '';
+				if ( true === isset( $ability_item['ability']['url'] ) ) {
+					$ability_url = esc_url_raw( (string) $ability_item['ability']['url'] );
+				}
+
+				$attack_meta = pokedex_resolve_attack_term_meta( $ability_url );
+				if ( '' !== $attack_meta['version_name'] ) {
+					update_term_meta( $term_id, POKEDEX_ATTACK_META_VERSION, $attack_meta['version_name'] );
+				}
+
+				if ( '' !== $attack_meta['description'] ) {
+					wp_update_term(
+						$term_id,
+						POKEDEX_TAXONOMY_ATTACK,
+						array(
+							'description' => sanitize_textarea_field( $attack_meta['description'] ),
+						)
+					);
+				}
 			}
 		}
 	}
