@@ -10,6 +10,28 @@ defined( 'ABSPATH' ) || exit;
 
 const POKEDEX_API_POKEMON_ENDPOINT = 'https://pokeapi.co/api/v2/pokemon/';
 
+add_action( 'rest_api_init', 'pokedex_register_rest_routes' );
+
+/**
+ * Registers custom REST routes for Pokedex.
+ */
+function pokedex_register_rest_routes() {
+	register_rest_route(
+		'pokedex/v1',
+		'/pokemon/(?P<id>\d+)/oldest-version',
+		array(
+			'methods'             => WP_REST_Server::READABLE,
+			'callback'            => 'pokedex_rest_get_pokemon_oldest_version',
+			'permission_callback' => '__return_true',
+			'args'                => array(
+				'id' => array(
+					'validate_callback' => static fn( $param ) => 0 < absint( (int) $param ),
+				),
+			),
+		)
+	);
+}
+
 /**
  * Helper function to fetch and decode a JSON response from PokeAPI.
  *
@@ -56,6 +78,109 @@ function pokedex_extract_version_id_from_url( string $url ): int {
 	}
 
 	return 0;
+}
+
+/**
+ * Resolves oldest version details from game indices payload.
+ *
+ * @param array $game_indices Game indices from PokeAPI.
+ * @return array{version_id:int,version_name:string}
+ */
+function pokedex_get_oldest_version_details_from_game_indices( array $game_indices ): array {
+	$mapped = array();
+
+	foreach ( $game_indices as $item ) {
+		if ( false === isset( $item['version']['url'] ) ) {
+			continue;
+		}
+
+		$version_url = esc_url_raw( (string) $item['version']['url'] );
+		$version_id  = pokedex_extract_version_id_from_url( $version_url );
+		if ( 0 >= $version_id ) {
+			continue;
+		}
+
+		$mapped[] = array(
+			'version_id'  => $version_id,
+			'version_url' => $version_url,
+		);
+	}
+
+	if ( true === empty( $mapped ) ) {
+		return array(
+			'version_id'   => 0,
+			'version_name' => '',
+		);
+	}
+
+	usort(
+		$mapped,
+		static fn( $a, $b ) => $a['version_id'] <=> $b['version_id']
+	);
+
+	$oldest_version_id   = (int) $mapped[0]['version_id'];
+	$oldest_version_url  = (string) $mapped[0]['version_url'];
+	$oldest_version_name = '';
+
+	if ( '' !== $oldest_version_url ) {
+		$version_data = pokedex_get_pokeapi_json( $oldest_version_url );
+		if (
+			false === is_wp_error( $version_data ) &&
+			true === isset( $version_data['name'] )
+		) {
+			$oldest_version_name = sanitize_text_field( (string) $version_data['name'] );
+		}
+	}
+
+	return array(
+		'version_id'   => $oldest_version_id,
+		'version_name' => $oldest_version_name,
+	);
+}
+
+/**
+ * Returns oldest version details for a Pokemon post.
+ *
+ * @param WP_REST_Request $request REST request object.
+ * @return WP_REST_Response|WP_Error
+ */
+function pokedex_rest_get_pokemon_oldest_version( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+	$post_id = absint( (int) $request->get_param( 'id' ) );
+	if ( 1 > $post_id ) {
+		return new WP_Error( 'pokedex_invalid_post_id', 'Invalid Pokemon post ID.', array( 'status' => 400 ) );
+	}
+
+	$post = get_post( $post_id );
+	if ( false === ( $post instanceof WP_Post ) || POKEDEX_POST_TYPE !== $post->post_type ) {
+		return new WP_Error( 'pokedex_pokemon_not_found', 'Pokemon post not found.', array( 'status' => 404 ) );
+	}
+
+	$oldest_pokedex_number = (int) get_post_meta( $post_id, POKEDEX_META_POKEDEX_OLDER, true );
+	$pokemon_slug          = (string) get_post_field( 'post_name', $post_id );
+	$oldest_version_id     = 0;
+	$oldest_version_name   = '';
+
+	if ( '' !== $pokemon_slug ) {
+		$pokemon_data = pokedex_get_pokeapi_json( POKEDEX_API_POKEMON_ENDPOINT . rawurlencode( $pokemon_slug ) . '/' );
+		if (
+			false === is_wp_error( $pokemon_data ) &&
+			true === isset( $pokemon_data['game_indices'] ) &&
+			true === is_array( $pokemon_data['game_indices'] )
+		) {
+			$oldest_version = pokedex_get_oldest_version_details_from_game_indices( $pokemon_data['game_indices'] );
+			$oldest_version_id   = (int) $oldest_version['version_id'];
+			$oldest_version_name = (string) $oldest_version['version_name'];
+		}
+	}
+
+	return rest_ensure_response(
+		array(
+			'post_id'               => $post_id,
+			'oldest_pokedex_number' => $oldest_pokedex_number,
+			'oldest_version_id'     => $oldest_version_id,
+			'oldest_version_name'   => $oldest_version_name,
+		)
+	);
 }
 
 /**
