@@ -24,6 +24,7 @@ $pokedex_includes = array(
 	'/post-types.php',                      // Register custom post types.
 	'/taxonomies.php',                      // Register custom taxonomies.
 	'/fields.php',                          // Register custom fields.
+	'/api-rest.php',                        // Pokemon API integration.
 	'/customizer.php',                      // Customizer additions.
 	'/custom-comments.php',                 // Custom Comments file.
 	'/class-wp-bootstrap-navwalker.php',    // Load custom WordPress nav walker. Trying to get deeper navigation? Check out: https://github.com/understrap/understrap/issues/567.

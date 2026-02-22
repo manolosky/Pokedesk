@@ -8,6 +8,8 @@
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || exit;
 
+const POKEDEX_POST_TYPE = 'pokemon';
+
 add_action( 'init', 'pokedex_register_pokemon_post_type' );
 
 if ( false === function_exists( 'pokedex_register_pokemon_post_type' ) ) {
@@ -53,7 +55,7 @@ if ( false === function_exists( 'pokedex_register_pokemon_post_type' ) ) {
 			'show_in_rest'       => true,
 			'query_var'          => true,
 			'rewrite'            => array(
-				'slug'       => 'pokemon',
+				'slug' => 'pokemon',
 			),
 			'capability_type'    => 'post',
 			'has_archive'        => true,
@@ -72,6 +74,6 @@ if ( false === function_exists( 'pokedex_register_pokemon_post_type' ) ) {
 			),
 		);
 
-		register_post_type( 'pokemon', $args );
+		register_post_type( POKEDEX_POST_TYPE, $args );
 	}
 }

@@ -8,9 +8,10 @@
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || exit;
 
+const POKEDEX_TAXONOMY_TYPE   = 'pokemon-type';
+const POKEDEX_TAXONOMY_ATTACK = 'pokemon-attack';
+
 add_action( 'init', 'pokedex_register_taxonomies' );
-add_action( 'add_meta_boxes', 'pokedex_replace_pokemon_type_metabox', 100 );
-add_action( 'admin_menu', 'pokedex_remove_default_pokemon_type_metabox', 100 );
 
 if ( false === function_exists( 'pokedex_register_taxonomies' ) ) {
 	/**
@@ -38,7 +39,7 @@ if ( false === function_exists( 'pokedex_register_taxonomies' ) ) {
 			'show_admin_column' => true,
 			'show_in_nav_menus' => false,
 			'show_tagcloud'     => false,
-			'show_in_rest'      => false,
+			'show_in_rest'      => true,
 			'hierarchical'      => true,
 			'meta_box_cb'       => false,
 			'rewrite'           => array(
@@ -47,7 +48,7 @@ if ( false === function_exists( 'pokedex_register_taxonomies' ) ) {
 			),
 		);
 
-		register_taxonomy( 'pokemon-type', array( 'pokemon' ), $type_args );
+		register_taxonomy( POKEDEX_TAXONOMY_TYPE, array( POKEDEX_POST_TYPE ), $type_args );
 
 		$attacks_labels = array(
 			'name'              => _x( 'Attacks', 'taxonomy general name', 'pokedex' ),
@@ -78,97 +79,6 @@ if ( false === function_exists( 'pokedex_register_taxonomies' ) ) {
 			),
 		);
 
-		register_taxonomy( 'pokemon-attack', array( 'pokemon' ), $attacks_args );
-	}
-}
-
-if ( false === function_exists( 'pokedex_replace_pokemon_type_metabox' ) ) {
-	/**
-	 * Replaces the default metabox with a single-select UI.
-	 */
-	function pokedex_replace_pokemon_type_metabox() {
-		pokedex_remove_default_pokemon_type_metabox();
-
-		add_meta_box(
-			'pokedex-pokemon-type',
-			__( 'Types', 'pokedex' ),
-			'pokedex_render_pokemon_type_metabox',
-			'pokemon',
-			'side',
-			'default'
-		);
-	}
-}
-
-if ( false === function_exists( 'pokedex_remove_default_pokemon_type_metabox' ) ) {
-	/**
-	 * Removes the default metabox for pokemon type taxonomy.
-	 */
-	function pokedex_remove_default_pokemon_type_metabox() {
-		$metabox_ids = array(
-			'tagsdiv-pokemon-type',
-			'pokemon-typediv',
-		);
-		$contexts    = array( 'side', 'normal', 'advanced' );
-
-		foreach ( $metabox_ids as $metabox_id ) {
-			foreach ( $contexts as $context ) {
-				remove_meta_box( $metabox_id, 'pokemon', $context );
-			}
-		}
-	}
-}
-
-if ( false === function_exists( 'pokedex_render_pokemon_type_metabox' ) ) {
-	/**
-	 * Renders single-select control for pokemon type taxonomy.
-	 *
-	 * @param WP_Post $post Current post object.
-	 */
-	function pokedex_render_pokemon_type_metabox( $post ) {
-		$taxonomy = 'pokemon-type';
-		$terms    = get_terms(
-			array(
-				'taxonomy'   => $taxonomy,
-				'hide_empty' => false,
-			)
-		);
-		$selected = wp_get_post_terms(
-			$post->ID,
-			$taxonomy,
-			array(
-				'fields' => 'ids',
-			)
-		);
-		$current  = 0;
-
-		if ( false === is_wp_error( $selected ) && ! empty( $selected ) ) {
-			$current = (int) $selected[0];
-		}
-
-		?>
-		<div class="pokedex-pokemon-type-metabox" style="width: 100%;">
-			<label for="pokedex-pokemon-type-select" class="screen-reader-text">
-				<?php esc_html_e( 'Types', 'pokedex' ); ?>
-			</label>
-			<select id="pokedex-pokemon-type-select" name="tax_input[<?php echo esc_attr( $taxonomy ); ?>][]" class="w-auto">
-				<option value="0"><?php esc_html_e( 'Select a type', 'pokedex' ); ?></option>
-				<?php
-				if ( false === is_wp_error( $terms ) ) :
-					foreach ( $terms as $term ) :
-						$term_id = (int) $term->term_id;
-						$term_id = $term_id > 0 ? $term_id : 0;
-						$term_name = $term_id > 0 ? $term->name : '';
-						?>
-						<option value="<?php echo esc_attr( (string) $term_id ); ?>" <?php selected( $current, (int) $term_id ); ?>>
-							<?php echo esc_html( $term_name ); ?>
-						</option>
-						<?php
-					endforeach;
-				endif;
-				?>
-			</select>
-		</div>
-		<?php
+		register_taxonomy( POKEDEX_TAXONOMY_ATTACK, array( POKEDEX_POST_TYPE ), $attacks_args );
 	}
 }

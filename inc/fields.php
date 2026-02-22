@@ -8,6 +8,13 @@
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || exit;
 
+const POKEDEX_META_WEIGHT           = 'pokemon_weight';
+const POKEDEX_META_POKEDEX_OLDER    = 'pokemon_pokedex_number_older_version';
+const POKEDEX_META_POKEDEX_RECENT   = 'pokemon_pokedex_number_most_recent_version';
+const POKEDEX_META_PRIMARY_TYPE     = 'pokemon_primary_type_term_id';
+const POKEDEX_META_SECONDARY_TYPE   = 'pokemon_secondary_type_term_id';
+const POKEDEX_META_REMOTE_IMAGE_URL = '_pokedex_remote_image_url';
+
 add_action( 'init', 'pokedex_register_pokemon_fields' );
 add_action( 'add_meta_boxes', 'pokedex_add_pokemon_fields_metabox' );
 add_action( 'save_post_pokemon', 'pokedex_save_pokemon_fields' );
@@ -18,8 +25,8 @@ if ( false === function_exists( 'pokedex_register_pokemon_fields' ) ) {
 	 */
 	function pokedex_register_pokemon_fields() {
 		register_post_meta(
-			'pokemon',
-			'pokemon_weight',
+			POKEDEX_POST_TYPE,
+			POKEDEX_META_WEIGHT,
 			array(
 				'type'              => 'string',
 				'single'            => true,
@@ -30,8 +37,8 @@ if ( false === function_exists( 'pokedex_register_pokemon_fields' ) ) {
 		);
 
 		register_post_meta(
-			'pokemon',
-			'pokemon_pokedex_number_older_version',
+			POKEDEX_POST_TYPE,
+			POKEDEX_META_POKEDEX_OLDER,
 			array(
 				'type'              => 'integer',
 				'single'            => true,
@@ -42,8 +49,32 @@ if ( false === function_exists( 'pokedex_register_pokemon_fields' ) ) {
 		);
 
 		register_post_meta(
-			'pokemon',
-			'pokemon_pokedex_number_most_recent_version',
+			POKEDEX_POST_TYPE,
+			POKEDEX_META_POKEDEX_RECENT,
+			array(
+				'type'              => 'integer',
+				'single'            => true,
+				'show_in_rest'      => true,
+				'sanitize_callback' => 'absint',
+				'auth_callback'     => static fn() => current_user_can( 'edit_posts' ),
+			)
+		);
+
+		register_post_meta(
+			POKEDEX_POST_TYPE,
+			POKEDEX_META_PRIMARY_TYPE,
+			array(
+				'type'              => 'integer',
+				'single'            => true,
+				'show_in_rest'      => true,
+				'sanitize_callback' => 'absint',
+				'auth_callback'     => static fn() => current_user_can( 'edit_posts' ),
+			)
+		);
+
+		register_post_meta(
+			POKEDEX_POST_TYPE,
+			POKEDEX_META_SECONDARY_TYPE,
 			array(
 				'type'              => 'integer',
 				'single'            => true,
@@ -64,7 +95,7 @@ if ( false === function_exists( 'pokedex_add_pokemon_fields_metabox' ) ) {
 			'pokedex-pokemon-fields',
 			__( 'Attributes', 'pokedex' ),
 			'pokedex_render_pokemon_fields_metabox',
-			'pokemon',
+			POKEDEX_POST_TYPE,
 			'side',
 			'default'
 		);
@@ -78,9 +109,9 @@ if ( false === function_exists( 'pokedex_render_pokemon_fields_metabox' ) ) {
 	 * @param WP_Post $post Current post object.
 	 */
 	function pokedex_render_pokemon_fields_metabox( $post ) {
-		$weight                     = (string) get_post_meta( $post->ID, 'pokemon_weight', true );
-		$older_version_number       = (int) get_post_meta( $post->ID, 'pokemon_pokedex_number_older_version', true );
-		$most_recent_version_number = (int) get_post_meta( $post->ID, 'pokemon_pokedex_number_most_recent_version', true );
+		$weight                     = (string) get_post_meta( $post->ID, POKEDEX_META_WEIGHT, true );
+		$older_version_number       = (int) get_post_meta( $post->ID, POKEDEX_META_POKEDEX_OLDER, true );
+		$most_recent_version_number = (int) get_post_meta( $post->ID, POKEDEX_META_POKEDEX_RECENT, true );
 
 		wp_nonce_field( 'pokedex_save_pokemon_fields', 'pokedex_pokemon_fields_nonce' );
 		?>
@@ -152,7 +183,7 @@ if ( false === function_exists( 'pokedex_save_pokemon_fields' ) ) {
 		if ( true === isset( $_POST['pokedex_pokemon_weight'] ) ) {
 			update_post_meta(
 				$post_id,
-				'pokemon_weight',
+				POKEDEX_META_WEIGHT,
 				sanitize_text_field( wp_unslash( $_POST['pokedex_pokemon_weight'] ) )
 			);
 		}
