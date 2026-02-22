@@ -91,7 +91,7 @@ if ( false === function_exists( 'pokedex_replace_pokemon_type_metabox' ) ) {
 
 		add_meta_box(
 			'pokedex-pokemon-type',
-			__( 'Type of Pokemon', 'pokedex' ),
+			__( 'Types', 'pokedex' ),
 			'pokedex_render_pokemon_type_metabox',
 			'pokemon',
 			'side',
@@ -149,7 +149,7 @@ if ( false === function_exists( 'pokedex_render_pokemon_type_metabox' ) ) {
 		?>
 		<div class="pokedex-pokemon-type-metabox" style="width: 100%;">
 			<label for="pokedex-pokemon-type-select" class="screen-reader-text">
-				<?php esc_html_e( 'Type of Pokemon', 'pokedex' ); ?>
+				<?php esc_html_e( 'Types', 'pokedex' ); ?>
 			</label>
 			<select id="pokedex-pokemon-type-select" name="tax_input[<?php echo esc_attr( $taxonomy ); ?>][]" class="w-auto">
 				<option value="0"><?php esc_html_e( 'Select a type', 'pokedex' ); ?></option>
