@@ -60,6 +60,31 @@ function pokedex_register_rest_routes() {
 			),
 		)
 	);
+
+	register_rest_route(
+		'pokedex/v1',
+		'/pokemon/stored',
+		array(
+			'methods'             => WP_REST_Server::READABLE,
+			'callback'            => 'pokedex_rest_list_stored_pokemon_by_recent_pokedex',
+			'permission_callback' => '__return_true',
+		)
+	);
+
+	register_rest_route(
+		'pokedex/v1',
+		'/pokemon/stored/(?P<id>\d+)',
+		array(
+			'methods'             => WP_REST_Server::READABLE,
+			'callback'            => 'pokedex_rest_get_stored_pokemon_by_recent_pokedex',
+			'permission_callback' => '__return_true',
+			'args'                => array(
+				'id' => array(
+					'validate_callback' => static fn( $param ) => 0 < absint( (int) $param ),
+				),
+			),
+		)
+	);
 }
 
 /**
@@ -237,7 +262,7 @@ function pokedex_rest_get_pokemon_oldest_version( WP_REST_Request $request ): WP
 			true === isset( $pokemon_data['game_indices'] ) &&
 			true === is_array( $pokemon_data['game_indices'] )
 		) {
-			$oldest_version = pokedex_get_oldest_version_details_from_game_indices( $pokemon_data['game_indices'] );
+			$oldest_version      = pokedex_get_oldest_version_details_from_game_indices( $pokemon_data['game_indices'] );
 			$oldest_version_id   = (int) $oldest_version['version_id'];
 			$oldest_version_name = (string) $oldest_version['version_name'];
 		}
@@ -371,6 +396,120 @@ function pokedex_rest_create_pokemon_from_pokeapi_random( WP_REST_Request $reque
 			'message'      => 'Pokemon created successfully.',
 			'pokemon_name' => (string) get_the_title( (int) $post_id ),
 			'pokemon_url'  => esc_url_raw( (string) get_permalink( (int) $post_id ) ),
+		)
+	);
+}
+
+/**
+ * Lists stored Pokemon using recent Pokedex number as public ID.
+ *
+ * @return WP_REST_Response
+ */
+function pokedex_rest_list_stored_pokemon_by_recent_pokedex(): WP_REST_Response {
+
+	// TODO: Add pagination would be better, but for now testing is fine while.
+	$pokemon_ids = get_posts(
+		array(
+			'post_type'      => POKEDEX_POST_TYPE,
+			'post_status'    => 'publish',
+			'posts_per_page' => 100,
+			'fields'         => 'ids',
+			'orderby'        => 'title',
+			'order'          => 'ASC',
+			'no_found_rows'  => true,
+		)
+	);
+
+	$items = array();
+
+	foreach ( $pokemon_ids as $pokemon_id ) {
+		$post_id        = (int) $pokemon_id;
+		$recent_pokedex = (int) get_post_meta( $post_id, POKEDEX_META_POKEDEX_RECENT, true );
+
+		if ( 1 > $recent_pokedex ) {
+			continue;
+		}
+
+		$items[] = array(
+			'id'        => $recent_pokedex,
+			'post_id'   => $post_id,
+			'name'      => sanitize_text_field( (string) get_the_title( $post_id ) ),
+			'permalink' => esc_url_raw( (string) get_permalink( $post_id ) ),
+		);
+	}
+
+	usort(
+		$items,
+		static fn( $a, $b ) => (int) $a['id'] <=> (int) $b['id']
+	);
+
+	return rest_ensure_response( $items );
+}
+
+/**
+ * Returns one stored Pokemon by recent Pokedex number.
+ *
+ * @param WP_REST_Request $request REST request object.
+ * @return WP_REST_Response|WP_Error
+ */
+function pokedex_rest_get_stored_pokemon_by_recent_pokedex( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+	$recent_pokedex = absint( (int) $request->get_param( 'id' ) );
+	if ( 1 > $recent_pokedex ) {
+		return new WP_Error( 'pokedex_invalid_recent_pokedex_id', 'Invalid Pokemon ID.', array( 'status' => 400 ) );
+	}
+
+	$pokemon_posts = get_posts(
+		array(
+			'post_type'      => POKEDEX_POST_TYPE,
+			'post_status'    => 'publish',
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+			'meta_query'     => array(
+				array(
+					'key'   => POKEDEX_META_POKEDEX_RECENT,
+					'value' => $recent_pokedex,
+				),
+			),
+		)
+	);
+
+	if ( true === empty( $pokemon_posts ) ) {
+		return new WP_Error( 'pokedex_stored_pokemon_not_found', 'Pokemon not found.', array( 'status' => 404 ) );
+	}
+
+	$post_id = (int) $pokemon_posts[0];
+
+	$primary_type_name = '';
+	$primary_type_id   = (int) get_post_meta( $post_id, POKEDEX_META_PRIMARY_TYPE, true );
+	if ( 0 < $primary_type_id ) {
+		$primary_term = get_term( $primary_type_id, POKEDEX_TAXONOMY_TYPE );
+		if ( $primary_term instanceof WP_Term ) {
+			$primary_type_name = sanitize_text_field( (string) $primary_term->name );
+		}
+	}
+
+	$secondary_type_name = '';
+	$secondary_type_id   = (int) get_post_meta( $post_id, POKEDEX_META_SECONDARY_TYPE, true );
+	if ( 0 < $secondary_type_id ) {
+		$secondary_term = get_term( $secondary_type_id, POKEDEX_TAXONOMY_TYPE );
+		if ( $secondary_term instanceof WP_Term ) {
+			$secondary_type_name = sanitize_text_field( (string) $secondary_term->name );
+		}
+	}
+
+	return rest_ensure_response(
+		array(
+			'id'                    => $recent_pokedex,
+			'post_id'               => $post_id,
+			'name'                  => sanitize_text_field( (string) get_the_title( $post_id ) ),
+			'permalink'             => esc_url_raw( (string) get_permalink( $post_id ) ),
+			'description'           => wp_strip_all_tags( (string) get_post_field( 'post_content', $post_id ) ),
+			'weight'                => (string) get_post_meta( $post_id, POKEDEX_META_WEIGHT, true ),
+			'oldest_pokedex_number' => (int) get_post_meta( $post_id, POKEDEX_META_POKEDEX_OLDER, true ),
+			'recent_pokedex_number' => (int) get_post_meta( $post_id, POKEDEX_META_POKEDEX_RECENT, true ),
+			'primary_type'          => $primary_type_name,
+			'secondary_type'        => $secondary_type_name,
+			'image_url'             => esc_url_raw( (string) get_post_meta( $post_id, POKEDEX_META_REMOTE_IMAGE_URL, true ) ),
 		)
 	);
 }

@@ -211,3 +211,49 @@ For this template:
 - The result includes the Pokémon detail link in WordPress.
 - If the Pokémon already exists, the page returns an "already exists" message.
 - If the Pokémon is new, the page returns a "created successfully" message.
+
+## 10) REST API: Stored Pokemon
+
+These endpoints expose Pokémon already stored in WordPress.
+
+### 1) List Stored Pokemon
+
+- Method: `GET`
+- URL: `/?rest_route=/pokedex/v1/pokemon/stored`
+- Purpose: returns a list of stored Pokémon.
+- Important: `id` is the Pokédex number from the most recent game version.
+
+Example:
+
+- `https://your-site.test/?rest_route=/pokedex/v1/pokemon/stored`
+
+Response item shape:
+
+- `id`
+- `post_id`
+- `name`
+- `permalink`
+
+### 2) Get Stored Pokemon by ID
+
+- Method: `GET`
+- URL: `/?rest_route=/pokedex/v1/pokemon/stored/{id}`
+- Purpose: returns one stored Pokémon in JSON using the recent Pokédex number as `id`.
+
+Example:
+
+- `https://your-site.test/?rest_route=/pokedex/v1/pokemon/stored/25`
+
+Response fields:
+
+- `id`
+- `post_id`
+- `name`
+- `permalink`
+- `description`
+- `weight`
+- `oldest_pokedex_number`
+- `recent_pokedex_number`
+- `primary_type`
+- `secondary_type`
+- `image_url`

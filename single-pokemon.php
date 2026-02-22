@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 
 get_header();
 
-$container = get_theme_mod( 'understrap_container_type' );
+$container            = get_theme_mod( 'understrap_container_type' );
 $pokemon_archive_link = get_post_type_archive_link( POKEDEX_POST_TYPE );
 if ( false === $pokemon_archive_link ) {
 	$pokemon_archive_link = '#';
