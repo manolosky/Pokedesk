@@ -1,4 +1,4 @@
-# Pokedex Theme
+# Pokedex
 
 A WordPress theme designed to build a Pokedex experience powered by public Pokémon data.
 
@@ -13,8 +13,6 @@ A WordPress theme designed to build a Pokedex experience powered by public Poké
 `Pokedex` is a WordPress theme focused on displaying Pokémon information (listing views, detail pages, types, stats, and related metadata) by consuming PokéAPI (`v2`).
 
 - Primary API: `https://pokeapi.co/docs/v2`
-- Approach: read-only API consumption (`GET`), efficient frontend rendering, and maintainable architecture.
-- Technical objective: provide a clean, modular foundation validated by code quality tooling across PHP, TypeScript, and styling layers.
 
 Reference:
 - [PokéAPI Documentation (v2)](https://pokeapi.co/docs/v2)
@@ -28,10 +26,6 @@ Reference:
 - Node.js `18+`
 - npm `8+`
 - A local WordPress environment
-
-References:
-- [WordPress Coding Standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/)
-- [Understrap](https://understrap.com/)
 
 ### Setup Steps (After Cloning the Repository)
 
@@ -76,12 +70,6 @@ This project currently relies on static validation tools as the initial quality 
 - Run all frontend checks:
   - `npm run lint`
 
-References:
-- [PHP_CodeSniffer](https://github.com/squizlabs/PHP_CodeSniffer)
-- [phpstan-wordpress](https://github.com/szepeviktor/phpstan-wordpress)
-- [ESLint](https://www.npmjs.com/package/eslint)
-- [@wordpress/stylelint-config](https://www.npmjs.com/package/@wordpress/stylelint-config)
-
 ## 4) Technology Stack
 
 - **Theme foundation**: Understrap
@@ -95,11 +83,6 @@ References:
   - PHPStan + phpstan-wordpress
   - ESLint (TypeScript)
   - Stylelint (`@wordpress/stylelint-config`)
-
-References:
-- [Understrap](https://understrap.com/)
-- [Bootstrap 5](https://getbootstrap.com/)
-- [Font Awesome](https://fontawesome.com/)
 
 ## 5) Primary Technical References
 
@@ -152,6 +135,7 @@ This theme registers two custom WP-CLI commands:
 - `wp pokedex cleanup-pokemon`
 
 Both commands are available only when executed in a WordPress + WP-CLI context where the theme is active.
+Their command registration and handlers are implemented in `inc/wp-cli.php`.
 
 #### 1) Import Command: `wp pokedex import-pokemon`
 
@@ -205,14 +189,6 @@ Command output:
 
 Deletes imported Pokédex content from WordPress.
 
-Syntax:
-
-- `wp pokedex cleanup-pokemon`
-
-Parameters:
-
-- No parameters.
-
 Behavior:
 
 - Deletes all posts from the `pokemon` custom post type.
@@ -225,6 +201,3 @@ Behavior:
 Example:
 
 - `wp pokedex cleanup-pokemon`
-
-References:
-- [PokéAPI Documentation (v2)](https://pokeapi.co/docs/v2)

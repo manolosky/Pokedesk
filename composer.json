@@ -25,7 +25,7 @@
 	"scripts": {
 		"lint:phpcs": "phpcs -p",
 		"fix:phpcs": "phpcbf -p",
-		"lint:phpstan": "phpstan analyse --memory-limit=1G"
+		"lint:phpstan": "phpstan analyse --memory-limit=2G"
 	},
 	"config": {
 		"allow-plugins": {

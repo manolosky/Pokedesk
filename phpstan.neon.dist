@@ -6,6 +6,8 @@ parameters:
 	level: 5
 	phpVersion: 80200
 	reportUnmatchedIgnoredErrors: false
+	parallel:
+		maximumNumberOfProcesses: 2
 	paths:
 		- functions.php
 		- inc
