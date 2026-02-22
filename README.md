@@ -39,10 +39,10 @@ Reference:
 
 ### Local Development Commands
 
-- Build SASS once:
-  - `npm run build:css`
-- Watch and compile SASS continuously:
-  - `npm run watch:css`
+- Build frontend assets once (TS + SASS):
+  - `npm run build`
+- Watch and compile frontend assets continuously:
+  - `npm run watch`
 - Run all frontend quality checks:
   - `npm run lint`
 
