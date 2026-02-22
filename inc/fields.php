@@ -13,11 +13,10 @@ const POKEDEX_META_POKEDEX_OLDER    = 'pokemon_pokedex_number_older_version';
 const POKEDEX_META_POKEDEX_RECENT   = 'pokemon_pokedex_number_most_recent_version';
 const POKEDEX_META_PRIMARY_TYPE     = 'pokemon_primary_type_term_id';
 const POKEDEX_META_SECONDARY_TYPE   = 'pokemon_secondary_type_term_id';
-const POKEDEX_META_REMOTE_IMAGE_URL = '_pokedex_remote_image_url';
+const POKEDEX_META_REMOTE_IMAGE_URL = 'pokemon_image_url';
 
 add_action( 'init', 'pokedex_register_pokemon_fields' );
 add_action( 'add_meta_boxes', 'pokedex_add_pokemon_fields_metabox' );
-add_action( 'save_post_pokemon', 'pokedex_save_pokemon_fields' );
 
 if ( false === function_exists( 'pokedex_register_pokemon_fields' ) ) {
 	/**
@@ -83,6 +82,18 @@ if ( false === function_exists( 'pokedex_register_pokemon_fields' ) ) {
 				'auth_callback'     => static fn() => current_user_can( 'edit_posts' ),
 			)
 		);
+
+		register_post_meta(
+			POKEDEX_POST_TYPE,
+			POKEDEX_META_REMOTE_IMAGE_URL,
+			array(
+				'type'              => 'string',
+				'single'            => true,
+				'show_in_rest'      => true,
+				'sanitize_callback' => 'esc_url_raw',
+				'auth_callback'     => static fn() => current_user_can( 'edit_posts' ),
+			)
+		);
 	}
 }
 
@@ -112,17 +123,18 @@ if ( false === function_exists( 'pokedex_render_pokemon_fields_metabox' ) ) {
 		$weight                     = (string) get_post_meta( $post->ID, POKEDEX_META_WEIGHT, true );
 		$older_version_number       = (int) get_post_meta( $post->ID, POKEDEX_META_POKEDEX_OLDER, true );
 		$most_recent_version_number = (int) get_post_meta( $post->ID, POKEDEX_META_POKEDEX_RECENT, true );
-
-		wp_nonce_field( 'pokedex_save_pokemon_fields', 'pokedex_pokemon_fields_nonce' );
+		$primary_type_term_id       = (int) get_post_meta( $post->ID, POKEDEX_META_PRIMARY_TYPE, true );
+		$secondary_type_term_id     = (int) get_post_meta( $post->ID, POKEDEX_META_SECONDARY_TYPE, true );
+		$remote_image_url           = (string) get_post_meta( $post->ID, POKEDEX_META_REMOTE_IMAGE_URL, true );
 		?>
 		<div style="margin-bottom: 15px;">
 			<label for="pokedex-pokemon-weight" style="margin-bottom: 10px; display: block;"><strong><?php esc_html_e( 'Weight', 'pokedex' ); ?></strong></label>
 			<input
 				type="text"
 				id="pokedex-pokemon-weight"
-				name="pokedex_pokemon_weight"
 				value="<?php echo esc_attr( $weight ); ?>"
 				class="w-auto"
+				readonly
 			/>
 		</div>
 
@@ -149,43 +161,39 @@ if ( false === function_exists( 'pokedex_render_pokemon_fields_metabox' ) ) {
 			/>
 			<small><?php esc_html_e( 'Pokedex number in the most recent version of the game', 'pokedex' ); ?></small>
 		</div>
+
+		<div style="margin-bottom: 15px;">
+			<label for="pokedex-pokemon-primary-type-term-id" style="margin-bottom: 10px; display: block;"><strong><?php esc_html_e( 'Primary Type Term ID', 'pokedex' ); ?></strong></label>
+			<input
+				type="number"
+				id="pokedex-pokemon-primary-type-term-id"
+				value="<?php echo esc_attr( (string) $primary_type_term_id ); ?>"
+				class="w-auto"
+				readonly
+			/>
+		</div>
+
+		<div style="margin-bottom: 15px;">
+			<label for="pokedex-pokemon-secondary-type-term-id" style="margin-bottom: 10px; display: block;"><strong><?php esc_html_e( 'Secondary Type Term ID', 'pokedex' ); ?></strong></label>
+			<input
+				type="number"
+				id="pokedex-pokemon-secondary-type-term-id"
+				value="<?php echo esc_attr( (string) $secondary_type_term_id ); ?>"
+				class="w-auto"
+				readonly
+			/>
+		</div>
+
+		<div style="margin-bottom: 15px;">
+			<label for="pokedex-pokemon-image-url" style="margin-bottom: 10px; display: block;"><strong><?php esc_html_e( 'Pokemon Image URL', 'pokedex' ); ?></strong></label>
+			<input
+				type="url"
+				id="pokedex-pokemon-image-url"
+				value="<?php echo esc_attr( $remote_image_url ); ?>"
+				class="w-100"
+				readonly
+			/>
+		</div>
 		<?php
-	}
-}
-
-if ( false === function_exists( 'pokedex_save_pokemon_fields' ) ) {
-	/**
-	 * Saves editable Pokemon custom fields from admin.
-	 *
-	 * @param int $post_id Current post ID.
-	 */
-	function pokedex_save_pokemon_fields( $post_id ) {
-		if ( false !== wp_is_post_revision( $post_id ) ) {
-			return;
-		}
-
-		if ( true === ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) ) {
-			return;
-		}
-
-		if ( false === isset( $_POST['pokedex_pokemon_fields_nonce'] ) ) {
-			return;
-		}
-
-		if ( false === wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['pokedex_pokemon_fields_nonce'] ) ), 'pokedex_save_pokemon_fields' ) ) {
-			return;
-		}
-
-		if ( false === current_user_can( 'edit_post', $post_id ) ) {
-			return;
-		}
-
-		if ( true === isset( $_POST['pokedex_pokemon_weight'] ) ) {
-			update_post_meta(
-				$post_id,
-				POKEDEX_META_WEIGHT,
-				sanitize_text_field( wp_unslash( $_POST['pokedex_pokemon_weight'] ) )
-			);
-		}
 	}
 }

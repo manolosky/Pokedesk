@@ -69,7 +69,6 @@ if ( false === function_exists( 'pokedex_register_pokemon_post_type' ) ) {
 			'supports'           => array(
 				'title',
 				'editor',
-				'thumbnail',
 				'excerpt',
 			),
 		);

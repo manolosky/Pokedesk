@@ -9,7 +9,6 @@
 defined( 'ABSPATH' ) || exit;
 
 const POKEDEX_API_POKEMON_ENDPOINT = 'https://pokeapi.co/api/v2/pokemon/';
-const POKEDEX_MIME_TYPE_SVG        = 'image/svg+xml';
 
 /**
  * Helper function to fetch and decode a JSON response from PokeAPI.
@@ -191,82 +190,19 @@ function pokedex_ensure_term( string $taxonomy, string $name ): int {
 }
 
 /**
- * Downloads an SVG and sets it as featured image.
+ * Stores the remote Pokemon image URL in post meta.
  *
  * @param int    $post_id Pokemon post ID.
- * @param string $url SVG URL.
- * @param string $name Pokemon slug/name.
- * @return int Attachment ID or 0.
+ * @param string $url Remote image URL from API.
+ * @return void
  */
-function pokedex_set_featured_image_from_svg_url( int $post_id, string $url, string $name ): int {
+function pokedex_store_pokemon_image_url( int $post_id, string $url ): void {
 	if ( '' === $url ) {
-		return 0;
+		delete_post_meta( $post_id, POKEDEX_META_REMOTE_IMAGE_URL );
+		return;
 	}
 
-	$existing_attachments = get_posts(
-		array(
-			'post_type'      => 'attachment',
-			'posts_per_page' => 1,
-			'fields'         => 'ids',
-			'meta_query'     => array(
-				array(
-					'key'   => POKEDEX_META_REMOTE_IMAGE_URL,
-					'value' => esc_url_raw( $url ),
-				),
-			),
-		)
-	);
-
-	if ( false === empty( $existing_attachments ) ) {
-		$attachment_id = (int) $existing_attachments[0];
-		set_post_thumbnail( $post_id, $attachment_id );
-		return $attachment_id;
-	}
-
-	$response = wp_remote_get(
-		esc_url_raw( $url ),
-		array(
-			'timeout' => 30,
-		)
-	);
-
-	if ( true === is_wp_error( $response ) ) {
-		return 0;
-	}
-
-	if ( 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
-		return 0;
-	}
-
-	$body = wp_remote_retrieve_body( $response );
-	if ( '' === $body ) {
-		return 0;
-	}
-
-	$filename = sanitize_file_name( $name . '.svg' );
-	$upload   = wp_upload_bits( $filename, null, $body );
-	if ( false === empty( $upload['error'] ) ) {
-		return 0;
-	}
-
-	$attachment_id = wp_insert_attachment(
-		array(
-			'post_mime_type' => POKEDEX_MIME_TYPE_SVG,
-			'post_title'     => sanitize_text_field( ucwords( str_replace( '-', ' ', $name ) ) ),
-			'post_status'    => 'inherit',
-		),
-		$upload['file'],
-		$post_id
-	);
-
-	if ( 1 > $attachment_id ) {
-		return 0;
-	}
-
-	update_post_meta( $attachment_id, POKEDEX_META_REMOTE_IMAGE_URL, esc_url_raw( $url ) );
-	set_post_thumbnail( $post_id, (int) $attachment_id );
-
-	return (int) $attachment_id;
+	update_post_meta( $post_id, POKEDEX_META_REMOTE_IMAGE_URL, esc_url_raw( $url ) );
 }
 
 /**
@@ -375,7 +311,9 @@ function pokedex_upsert_pokemon_post_from_api_data( array $pokemon_data ): int|W
 	}
 
 	if ( '' !== $sprite_url ) {
-		pokedex_set_featured_image_from_svg_url( (int) $post_id, $sprite_url, $pokemon_name );
+		pokedex_store_pokemon_image_url( (int) $post_id, $sprite_url );
+	} else {
+		delete_post_meta( (int) $post_id, POKEDEX_META_REMOTE_IMAGE_URL );
 	}
 
 	return (int) $post_id;
@@ -475,9 +413,9 @@ function pokedex_import_pokemon_from_api( int $limit = 20, int $offset = 0, bool
 }
 
 /**
- * Deletes all Pokemon posts and their featured images.
+ * Deletes all Pokemon posts.
  *
- * @return array{deleted_posts:int,deleted_attachments:int,errors:array}
+ * @return array{deleted_posts:int,errors:array}
  */
 function pokedex_delete_all_pokemon_content(): array {
 	$pokemon_ids = get_posts(
@@ -490,25 +428,13 @@ function pokedex_delete_all_pokemon_content(): array {
 	);
 
 	$summary = array(
-		'deleted_posts'       => 0,
-		'deleted_attachments' => 0,
-		'errors'              => array(),
+		'deleted_posts' => 0,
+		'errors'        => array(),
 	);
 
 	if ( true === empty( $pokemon_ids ) ) {
 		return $summary;
 	}
-
-	$thumbnail_ids = array();
-
-	foreach ( $pokemon_ids as $pokemon_id ) {
-		$thumbnail_id = (int) get_post_thumbnail_id( $pokemon_id );
-		if ( 0 < $thumbnail_id ) {
-			$thumbnail_ids[] = $thumbnail_id;
-		}
-	}
-
-	$thumbnail_ids = array_values( array_unique( $thumbnail_ids ) );
 
 	foreach ( $pokemon_ids as $pokemon_id ) {
 		$deleted = wp_delete_post( (int) $pokemon_id, true );
@@ -519,16 +445,5 @@ function pokedex_delete_all_pokemon_content(): array {
 
 		++$summary['deleted_posts'];
 	}
-
-	foreach ( $thumbnail_ids as $thumbnail_id ) {
-		$deleted = wp_delete_attachment( (int) $thumbnail_id, true );
-		if ( false === $deleted ) {
-			$summary['errors'][] = sprintf( 'Could not delete attachment ID %d.', (int) $thumbnail_id );
-			continue;
-		}
-
-		++$summary['deleted_attachments'];
-	}
-
 	return $summary;
 }

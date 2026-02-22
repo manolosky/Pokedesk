@@ -83,9 +83,8 @@ if ( true === ( defined( 'WP_CLI' ) && WP_CLI ) ) {
 			pokedex_wp_cli_call(
 				'success',
 				sprintf(
-					'Deleted posts: %1$d | Deleted attachments: %2$d | Errors: %3$d',
+					'Deleted posts: %1$d | Errors: %2$d',
 					(int) $summary['deleted_posts'],
-					(int) $summary['deleted_attachments'],
 					count( $summary['errors'] )
 				)
 			);

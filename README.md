@@ -102,7 +102,7 @@ This project currently relies on static validation tools as the initial quality 
 
 - `pokemon`
   - Main content entity used to store each imported Pokémon.
-  - Supports title, content, featured image, excerpt, and taxonomy relationships.
+  - Supports title, content, excerpt, and taxonomy relationships.
 
 ### Custom Taxonomies
 
@@ -170,7 +170,7 @@ Behavior:
 - Assigns taxonomies:
   - `pokemon-type` from API `types`
   - `pokemon-attack` from API `abilities`
-- Downloads and sets featured image (SVG) from `sprites.other.dream_world.front_default` when available.
+- Stores the remote image URL from `sprites.other.dream_world.front_default` into `pokemon_image_url`.
 
 Example:
 
@@ -192,10 +192,8 @@ Deletes imported Pokédex content from WordPress.
 Behavior:
 
 - Deletes all posts from the `pokemon` custom post type.
-- Collects and deletes their featured image attachments.
 - Prints a final summary with:
   - `Deleted posts`
-  - `Deleted attachments`
   - `Errors`
 
 Example:
