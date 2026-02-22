@@ -21,17 +21,16 @@ if ( '' !== $remote_image_url ) {
 ?>
 
 <div class="col-12 col-lg-5">
-	<div class="bg-body-tertiary border rounded-4 p-3 p-md-4 h-100 d-flex align-items-center justify-content-center">
+	<div class="bg-body-tertiary rounded-2 p-3 p-md-4 h-100 d-flex align-items-center justify-content-center">
 		<?php if ( '' !== $image_url ) : ?>
 			<img
 				src="<?php echo esc_url( $image_url ); ?>"
 				alt="<?php echo esc_attr( $post_title ); ?>"
-				class="img-fluid rounded-3 object-fit-contain"
+				class="img-fluid rounded-2 object-fit-contain"
 				loading="lazy"
 			/>
 		<?php else : ?>
 			<div class="text-center text-secondary-emphasis">
-				<i class="fa-solid fa-image fa-3x mb-3" aria-hidden="true"></i>
 				<p class="mb-0"><?php esc_html_e( 'Image not available.', 'pokedex' ); ?></p>
 			</div>
 		<?php endif; ?>

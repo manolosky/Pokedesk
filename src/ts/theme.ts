@@ -1,1 +1,1 @@
-export {};
+import './archive-pokemon-filter';

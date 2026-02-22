@@ -11,11 +11,23 @@ defined( 'ABSPATH' ) || exit;
 get_header();
 
 $container = get_theme_mod( 'understrap_container_type' );
+$pokemon_archive_link = get_post_type_archive_link( POKEDEX_POST_TYPE );
+if ( false === $pokemon_archive_link ) {
+	$pokemon_archive_link = '#';
+}
 ?>
 
 <div class="wrapper" id="single-pokemon-wrapper">
 	<div class="<?php echo esc_attr( $container ); ?>" id="content" tabindex="-1">
-		<main class="site-main py-4 py-lg-5" id="main">
+		<main class="site-main pb-4 pb-lg-5" id="main">
+			<div class="mb-4 mt-2">
+				<a class="link-secondary link-underline link-underline-opacity-0 link-underline-opacity-100-hover d-inline-flex align-items-center gap-2 fw-semibold" href="<?php echo esc_url( $pokemon_archive_link ); ?>">
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="14" height="14" aria-hidden="true" focusable="false">
+						<path d="M7 239c-9.4 9.4-9.4 24.6 0 33.9L175 441c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L81.9 280 488 280c13.3 0 24-10.7 24-24s-10.7-24-24-24L81.9 232 209 105c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L7 239z"/>
+					</svg>
+					<?php esc_html_e( 'View all Pokemon', 'pokedex' ); ?>
+				</a>
+			</div>
 			<?php
 			while ( have_posts() ) {
 				the_post();
@@ -67,9 +79,9 @@ $container = get_theme_mod( 'understrap_container_type' );
 					'attacks'             => $attacks,
 				);
 				?>
-				<article <?php post_class( 'card border-0 shadow-sm rounded-4 overflow-hidden' ); ?> id="post-<?php the_ID(); ?>">
-					<div class="card-body p-3 p-md-4 p-xl-5">
-						<div class="row g-4 g-xl-5 align-items-start">
+				<article <?php post_class( 'card border-0 rounded-2 overflow-hidden' ); ?> id="post-<?php the_ID(); ?>">
+					<div class="card-body p-2 px-md-4 px-xl-5">
+						<div class="row g-4 g-xl-5 align-items-center">
 							<?php get_template_part( 'partial-template/pokemon', 'image-column', $template_data ); ?>
 							<?php get_template_part( 'partial-template/pokemon', 'info-column', $template_data ); ?>
 						</div>

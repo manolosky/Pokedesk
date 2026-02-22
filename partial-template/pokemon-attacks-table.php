@@ -14,27 +14,26 @@ if ( false === is_array( $attacks ) ) {
 }
 ?>
 
-<section class="card border-0 shadow-sm rounded-4 mt-4 mt-xl-5">
+<section class="card border-0 shadow-sm rounded-2 mt-4 mt-xl-5">
 	<div class="card-header bg-body-tertiary border-0 py-3">
-		<h2 class="h5 mb-0 d-flex align-items-center gap-2">
-			<i class="fa-solid fa-bolt text-warning" aria-hidden="true"></i>
+		<h2 class="h5 mb-0">
 			<?php esc_html_e( 'Attacks', 'pokedex' ); ?>
 		</h2>
 	</div>
 	<div class="card-body p-0">
-		<div class="table-responsive rounded-bottom-4">
-			<table class="table table-hover table-striped align-middle mb-0">
+		<div class="table-responsive rounded-bottom-2">
+			<table class="table table-striped align-middle mb-0">
 				<thead class="table-dark">
 					<tr>
-						<th scope="col"><?php esc_html_e( 'Attack', 'pokedex' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Version', 'pokedex' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Description', 'pokedex' ); ?></th>
+						<th scope="col" class="px-4 py-3"><?php esc_html_e( 'Attack', 'pokedex' ); ?></th>
+						<th scope="col" class="px-4 py-3"><?php esc_html_e( 'Version', 'pokedex' ); ?></th>
+						<th scope="col" class="px-4 py-3"><?php esc_html_e( 'Description', 'pokedex' ); ?></th>
 					</tr>
 				</thead>
 				<tbody>
 					<?php if ( true === empty( $attacks ) ) : ?>
 						<tr>
-							<td colspan="3" class="text-center py-4 text-body-secondary">
+							<td colspan="3" class="text-center px-4 py-4 text-body-secondary">
 								<?php esc_html_e( 'No attacks available.', 'pokedex' ); ?>
 							</td>
 						</tr>
@@ -49,15 +48,15 @@ if ( false === is_array( $attacks ) ) {
 							$description  = (string) $attack_term->description;
 							?>
 							<tr>
-								<td class="fw-semibold"><?php echo esc_html( $attack_term->name ); ?></td>
-								<td>
+								<td class="fw-semibold px-4 py-3"><?php echo esc_html( $attack_term->name ); ?></td>
+								<td class="px-4 py-3">
 									<?php if ( '' !== $version_name ) : ?>
-										<span class="badge text-bg-secondary rounded-pill"><?php echo esc_html( $version_name ); ?></span>
+										<span class="badge text-bg-secondary rounded-2"><?php echo esc_html( $version_name ); ?></span>
 									<?php else : ?>
 										<span class="text-body-secondary"><?php esc_html_e( 'N/A', 'pokedex' ); ?></span>
 									<?php endif; ?>
 								</td>
-								<td>
+								<td class="px-4 py-3">
 									<?php if ( '' !== $description ) : ?>
 										<?php echo esc_html( $description ); ?>
 									<?php else : ?>

@@ -25,6 +25,7 @@ $pokedex_includes = array(
 	'/taxonomies.php',                      // Register custom taxonomies.
 	'/fields.php',                          // Register custom fields.
 	'/api-rest.php',                        // Pokemon API integration.
+	'/archive.php',                         // Archive customizations.
 	'/wp-cli.php',                          // Register WP-CLI commands.
 	'/customizer.php',                      // Customizer additions.
 	'/custom-comments.php',                 // Custom Comments file.
